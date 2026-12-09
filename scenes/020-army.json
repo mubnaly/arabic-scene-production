@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 20,
+    "id": "020-army",
+    "title": "ممر خيبر الجبلي الضيق",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 20,
+      "line": "ممر خيبر الجبلي الضيق؛ جيش سبكتكين يزحف نحو حدود الهند لمواجهة الملك الهندوسي **جيبال** الذي أغار على أراضي المسلمين. محمود (17 عاماً) يمتطي جواده بجانب والده مرتدياً درعه الكامل لأول مرة."
+    },
+    "duration_s": 9.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B"
+  },
+  "camera": {
+    "move": "parallax_slide",
+    "start_frame": 0,
+    "end_frame": 270,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "02:51 - 03:00"
+    },
+    "notes": "نص السكريبت: تتبع جانبي للخيول المسرعة على حافة الجرف الصخري. | دوران/تتبع في السكريبت: يُنفَّذ كإزاحة parallax على طبقات المشهد بسرعات مختلفة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/020_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/020_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/020_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/020_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "في السابعة عشرة من عمره، رافق محمود والده في حملاته ضد الملك الهندوسي 'جيبال'... وهناك، أذهل قادة الجيش بعبقريته العسكرية.",
+          "start_frame": 0,
+          "end_frame": 257,
+          "required_frames": 257
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "طبول حرب"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "وقع حوافر الخيول على الصخور (`Horses hooves on rocky mountain pass`) + طبول زحف عسكري."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Horses hooves on rocky mountain pass",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 31,
+      "action": "ممر خيبر الجبلي الضيق"
+    },
+    {
+      "id": "b2",
+      "start_frame": 31,
+      "end_frame": 168,
+      "action": "جيش سبكتكين يزحف نحو حدود الهند لمواجهة الملك الهندوسي **جيبال** الذي أغار على أراضي المسلمين"
+    },
+    {
+      "id": "b3",
+      "start_frame": 168,
+      "end_frame": 270,
+      "action": "محمود (17 عاماً) يمتطي جواده بجانب والده مرتدياً درعه الكامل لأول مرة"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تتبع جانبي للخيول المسرعة على حافة الجرف الصخري. → parallax_slide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 270 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

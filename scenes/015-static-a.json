@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 15,
+    "id": "015-static-a",
+    "title": "القابلة تحمل طفلاً رضيعاً ملفوفاً بقطعة قماش…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 15,
+      "line": "القابلة تحمل طفلاً رضيعاً ملفوفاً بقطعة قماش بيضاء ومذهبة؛ سبكتكين يحمل ابنه المولود (محمود) بين ذراعيه القويتين، فينظر الطفل بعينين واسعتين لامعتين نحو والده دون أن يبكي."
+    },
+    "duration_s": 8.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "static",
+    "start_frame": 0,
+    "end_frame": 240,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "02:09 - 02:17"
+    },
+    "notes": "نص السكريبت: لقطة مقربة لوجه الطفل ويد والده المدرعة تمسح على رأسه برفق. | لم يُذكر في السكريبت حركة صريحة: اعتُبرت ثابتة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/015_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/015_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/015_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/015_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "cloth",
+      "kind": "rig",
+      "source": "plates/015_cloth.png",
+      "depth": 0.72,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "flutter"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "cloth_flutter",
+      "type": "cloth_flutter",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "وُلد أبو القاسم محمود في ليلة عاشوراء سنة إحدى وستين وثلاثمائة للهجرة... وكأن القدر اختار له ليلة التضحية ليكون عنوان حياته.",
+          "start_frame": 0,
+          "end_frame": 240,
+          "required_frames": 270,
+          "notes": "يتجاوز مدة المشهد: يحتاج 270 فريم، المتاح 240"
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "ناي"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "استمرار لحن الناي الدافئ."
+    },
+    "sfx": [],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 61,
+      "action": "القابلة تحمل طفلاً رضيعاً ملفوفاً بقطعة قماش بيضاء ومذهبة"
+    },
+    {
+      "id": "b2",
+      "start_frame": 61,
+      "end_frame": 179,
+      "action": "سبكتكين يحمل ابنه المولود (محمود) بين ذراعيه القويتين، فينظر الطفل بعينين واسعتين لامعتين نحو والده دون أن يبكي"
+    },
+    {
+      "id": "b3",
+      "start_frame": 179,
+      "end_frame": 240,
+      "action": "لقطة مقربة لوجه الطفل ويد والده المدرعة تمسح على رأسه برفق"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة مقربة لوجه الطفل ويد والده المدرعة تمسح على رأسه برفق. → static",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 240 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ],
+    "blocking": "narration_overflow",
+    "blocking_note": "نص التعليق يحتاج فريمات أكثر من مدة المشهد عند ١٤٠ كلمة/دقيقة (يحتاج 270 فريم، والمتاح 240). لم يُقصّ النص ولم تُمدّ المدة: القرار لصاحب المشروع، إمّا تقصير النص أو زيادة مدة المشهد."
+  }
+}

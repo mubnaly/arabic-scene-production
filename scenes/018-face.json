@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 18,
+    "id": "018-face",
+    "title": "لقطة مقربة لوجه محمود الفتى",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 18,
+      "line": "لقطة مقربة لوجه محمود الفتى؛ يمسح الدم والتراب عن شفته بظهر يده، وعيناه تشتعلان بتحدٍّ مخيف لا يليق بطفل، ثم يندفع للأمام بهجوم مضاد."
+    },
+    "duration_s": 7.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "push_in",
+    "start_frame": 0,
+    "end_frame": 210,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "02:34 - 02:41"
+    },
+    "notes": "نص السكريبت: تقريب سريع نحو عينيه."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/018_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/018_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/018_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/018_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [
+      {
+        "text": "أنا لا أسقط!",
+        "start_frame": 0,
+        "end_frame": 39,
+        "required_frames": 39,
+        "character": "محمود الفتى"
+      }
+    ],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "دقة طبل واحدة قوية (`Single deep drum beat`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Single deep drum beat",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 38,
+      "action": "لقطة مقربة لوجه محمود الفتى"
+    },
+    {
+      "id": "b2",
+      "start_frame": 38,
+      "end_frame": 182,
+      "action": "يمسح الدم والتراب عن شفته بظهر يده، وعيناه تشتعلان بتحدٍّ مخيف لا يليق بطفل، ثم يندفع للأمام بهجوم مضاد"
+    },
+    {
+      "id": "b3",
+      "start_frame": 182,
+      "end_frame": 210,
+      "action": "تقريب سريع نحو عينيه"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تقريب سريع نحو عينيه. → push_in",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 210 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

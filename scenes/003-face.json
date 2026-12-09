@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 3,
+    "id": "003-face",
+    "title": "لقطة جانبية لوجه المؤرخ العتبي",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 3,
+      "line": "لقطة جانبية لوجه المؤرخ العتبي، ضوء الشمعة الذهبي يضيء نصف وجهه والنصف الآخر غارق في الظل، يتوقف فجأة عن الكتابة ويرفع رأسه ببطء ناظراً نحو النافذة وكأنه يسمع طبول حرب قادمة من بعيد."
+    },
+    "duration_s": 7.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "parallax_slide",
+    "start_frame": 0,
+    "end_frame": 210,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:18 - 00:25"
+    },
+    "notes": "نص السكريبت: الكاميرا تدور ببطء (Slow Orbit) حول وجه المؤرخ لتكشف لمعة القلق في عينيه. | دوران/تتبع في السكريبت: يُنفَّذ كإزاحة parallax على طبقات المشهد بسرعات مختلفة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/003_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/003_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/003_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/003_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "light",
+      "kind": "light",
+      "source": "procedural:volumetric_light",
+      "depth": 0.25,
+      "blend": "screen",
+      "opacity": 0.35,
+      "motion": "static"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "volumetric_light",
+      "type": "volumetric_light",
+      "start_frame": 0,
+      "end_frame": 210,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "كانت تُخطّ في الخفاء سطورُ قصةٍ... لم يمرّ بطلها في التاريخ مرور الكرام...",
+          "start_frame": 0,
+          "end_frame": 167,
+          "required_frames": 167
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "طبول حرب",
+        "عود"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "في الثانية 00:22 يدخل صوت دندنة عود حزينة وعميقة جداً (`Low deep solo oud drone`) مع صدى بعيد جداً لطبول حرب (`Distant muffled war drums`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Low deep solo oud drone",
+        "frame": 0,
+        "source": "script"
+      },
+      {
+        "id": "sfx_2",
+        "cue": "Distant muffled war drums",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 150,
+      "action": "لقطة جانبية لوجه المؤرخ العتبي، ضوء الشمعة الذهبي يضيء نصف وجهه والنصف الآخر غارق في الظل، يتوقف فجأة عن الكتابة ويرفع رأسه ببطء ناظراً نحو النافذة وكأنه يسمع طبول حرب قادمة من بعي"
+    },
+    {
+      "id": "b2",
+      "start_frame": 150,
+      "end_frame": 210,
+      "action": "الكاميرا تدور ببطء (Slow Orbit) حول وجه المؤرخ لتكشف لمعة القلق في عينيه"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "الكاميرا تدور ببطء (Slow Orbit) حول وجه المؤرخ لتكشف لمعة القلق في عينيه. → parallax_slide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 210 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

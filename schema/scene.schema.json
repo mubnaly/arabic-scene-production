@@ -2,68 +2,206 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/mubnaly/arabic-scene-production/schema/scene.schema.json",
   "title": "مشهد — Scene",
-  "description": "سكيما مشهد واحد في إنتاج ملحمة محمود الغزنوي. الزمن كله بالفريم من بداية المشهد.",
+  "description": "سكيما مشهد واحد في إنتاج أنمي تاريخي عربي. الزمن كله بالفريم من بداية المشهد.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "scene", "camera", "layers", "audio"],
+  "required": [
+    "schema_version",
+    "scene",
+    "camera",
+    "layers",
+    "audio"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0" },
+    "schema_version": {
+      "const": "1.0"
+    },
     "scene": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["number", "id", "title", "duration_s", "fps", "resolution", "aspect", "style"],
+      "required": [
+        "number",
+        "id",
+        "title",
+        "duration_s",
+        "fps",
+        "resolution",
+        "aspect",
+        "style"
+      ],
       "properties": {
-        "number": { "type": "integer", "minimum": 1 },
-        "id": { "type": "string", "pattern": "^[0-9]{3}-[a-z0-9-]+$" },
-        "title": { "type": "string", "minLength": 1 },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]{3}-[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "script_ref": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["file", "scene"],
+          "required": [
+            "file",
+            "scene"
+          ],
           "properties": {
-            "file": { "type": "string" },
-            "scene": { "type": "integer", "minimum": 1 },
-            "line": { "type": "string" }
-          }
+            "file": {
+              "type": "string"
+            },
+            "scene": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "line": {
+              "type": "string"
+            },
+            "block_from": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "block_to": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "block_note": {
+              "type": "string",
+              "description": "ملاحظة الإخراج الجماعية للبلوك إن وجدت"
+            }
+          },
+          "description": "مرجع الطلب الأصلي أو سطر السكريبت الذي بُني عليه المشهد."
         },
-        "duration_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
-        "fps": { "type": "integer", "enum": [24, 25, 30, 60] },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600,
+          "description": "مدة المشهد بالثواني. البلوكات المركّبة (عدة لقطات في بلوك واحد) قد تصل لدقائق."
+        },
+        "fps": {
+          "type": "integer",
+          "enum": [
+            24,
+            25,
+            30,
+            60
+          ]
+        },
         "resolution": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["width", "height"],
+          "required": [
+            "width",
+            "height"
+          ],
           "properties": {
-            "width": { "type": "integer", "minimum": 480 },
-            "height": { "type": "integer", "minimum": 480 }
+            "width": {
+              "type": "integer",
+              "minimum": 480
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 480
+            }
           }
         },
-        "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:5"] },
-        "style": { "type": "string", "enum": ["A", "B"] },
-        "style_notes": { "type": "string" }
+        "aspect": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "A درامي، B حربي/ملحمي، C خرائط ووثائقي (من دستور الإخراج)"
+        },
+        "style_notes": {
+          "type": "string"
+        },
+        "number_to": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "آخر رقم مشهد لو الملف يغطي مدى (بلوك لقطات)"
+        }
       }
     },
     "camera": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["move", "intensity"],
+      "required": [
+        "move",
+        "intensity"
+      ],
       "properties": {
         "move": {
-          "enum": ["static", "whip_pan", "ground_level_tracking", "aerial_wide", "tilt_up",
-                   "push_in", "handheld_float", "impact_shake", "dutch_angle", "parallax_slide",
-                   "composite"]
+          "enum": [
+            "static",
+            "whip_pan",
+            "ground_level_tracking",
+            "aerial_wide",
+            "tilt_up",
+            "push_in",
+            "handheld_float",
+            "impact_shake",
+            "dutch_angle",
+            "parallax_slide",
+            "composite",
+            "unassigned"
+          ]
         },
         "secondary_moves": {
           "type": "array",
           "items": {
-            "enum": ["whip_pan", "ground_level_tracking", "aerial_wide", "tilt_up",
-                     "push_in", "handheld_float", "impact_shake", "dutch_angle", "parallax_slide"]
+            "enum": [
+              "whip_pan",
+              "ground_level_tracking",
+              "aerial_wide",
+              "tilt_up",
+              "push_in",
+              "handheld_float",
+              "impact_shake",
+              "dutch_angle",
+              "parallax_slide"
+            ]
           }
         },
-        "start_frame": { "type": "integer", "minimum": 0 },
-        "end_frame": { "type": "integer", "minimum": 1 },
-        "intensity": { "enum": ["subtle", "medium", "strong"] },
-        "params": { "type": "object" },
-        "notes": { "type": "string" }
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "intensity": {
+          "enum": [
+            "subtle",
+            "medium",
+            "strong",
+            "unassigned"
+          ]
+        },
+        "params": {
+          "type": "object"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "needs_directing": {
+          "type": "boolean",
+          "description": "اللقطة تحتاج قرار إخراجي لم يحدده السكريبت (كاميرا/مدة/صوت)"
+        }
       }
     },
     "layers": {
@@ -72,19 +210,67 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "source", "depth"],
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "depth"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-          "kind": {
-            "enum": ["plate", "subject", "rig", "particle", "light", "text", "grade", "grain"]
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
           },
-          "source": { "type": "string" },
-          "depth": { "type": "number", "minimum": 0, "maximum": 1 },
-          "blend": { "enum": ["normal", "add", "screen", "multiply", "overlay"] },
-          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
-          "motion": { "enum": ["static", "parallax", "rig", "flutter", "displace"] },
-          "blur_px": { "type": "number", "minimum": 0 },
-          "notes": { "type": "string" }
+          "kind": {
+            "enum": [
+              "plate",
+              "subject",
+              "rig",
+              "particle",
+              "light",
+              "text",
+              "grade",
+              "grain"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "blend": {
+            "enum": [
+              "normal",
+              "add",
+              "screen",
+              "multiply",
+              "overlay"
+            ]
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "motion": {
+            "enum": [
+              "static",
+              "parallax",
+              "rig",
+              "flutter",
+              "displace"
+            ]
+          },
+          "blur_px": {
+            "type": "number",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -93,18 +279,47 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "type", "start_frame", "end_frame", "params"],
+        "required": [
+          "id",
+          "type",
+          "start_frame",
+          "end_frame",
+          "params"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-          "type": {
-            "enum": ["dust", "smoke", "sparks", "rain", "snow", "heat_shimmer",
-                     "volumetric_light", "cloth_flutter", "impact_frame", "speed_lines",
-                     "depth_of_field"]
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
           },
-          "start_frame": { "type": "integer", "minimum": 0 },
-          "end_frame": { "type": "integer", "minimum": 1 },
-          "params": { "type": "object" },
-          "notes": { "type": "string" }
+          "type": {
+            "enum": [
+              "dust",
+              "smoke",
+              "sparks",
+              "rain",
+              "snow",
+              "heat_shimmer",
+              "volumetric_light",
+              "cloth_flutter",
+              "impact_frame",
+              "speed_lines",
+              "depth_of_field"
+            ]
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "params": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -112,26 +327,78 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "layer_id": { "type": ["string", "null"] },
-        "notes": { "type": "string" },
+        "layer_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
         "lines": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "start_frame", "end_frame", "font", "size_px", "direction"],
+            "required": [
+              "text",
+              "start_frame",
+              "end_frame",
+              "font",
+              "size_px",
+              "direction"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "text": { "type": "string", "minLength": 1 },
-              "start_frame": { "type": "integer", "minimum": 0 },
-              "end_frame": { "type": "integer", "minimum": 1 },
-              "font": { "type": "string" },
-              "size_px": { "type": "integer", "minimum": 8 },
-              "direction": { "enum": ["rtl", "ltr"] },
-              "tashkeel": { "type": "boolean" },
-              "justify": { "enum": ["spaces", "kashida", "none"] },
-              "position": { "enum": ["top", "center", "bottom", "lower_third"] },
-              "notes": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_frame": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "font": {
+                "type": "string"
+              },
+              "size_px": {
+                "type": "integer",
+                "minimum": 8
+              },
+              "direction": {
+                "enum": [
+                  "rtl",
+                  "ltr"
+                ]
+              },
+              "tashkeel": {
+                "type": "boolean"
+              },
+              "justify": {
+                "enum": [
+                  "spaces",
+                  "kashida",
+                  "none"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "top",
+                  "center",
+                  "bottom",
+                  "lower_third"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
             }
           }
         }
@@ -140,29 +407,68 @@
     "audio": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["narration", "music", "sfx", "loudness"],
+      "required": [
+        "narration",
+        "music",
+        "sfx",
+        "loudness"
+      ],
       "properties": {
         "narration": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["present"],
+          "required": [
+            "present"
+          ],
           "properties": {
-            "present": { "type": "boolean" },
-            "voice": { "type": "string" },
-            "notes": { "type": "string" },
-            "wpm": { "type": "number", "minimum": 60, "maximum": 220 },
+            "present": {
+              "type": "boolean"
+            },
+            "voice": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "wpm": {
+              "type": "number",
+              "minimum": 60,
+              "maximum": 220
+            },
             "lines": {
               "type": "array",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["text", "start_frame", "end_frame"],
+                "required": [
+                  "text",
+                  "start_frame",
+                  "end_frame"
+                ],
                 "properties": {
-                  "text": { "type": "string" },
-                  "start_frame": { "type": "integer", "minimum": 0 },
-                  "end_frame": { "type": "integer", "minimum": 1 },
-                  "pause_after_frames": { "type": "integer", "minimum": 0 },
-                  "notes": { "type": "string" }
+                  "text": {
+                    "type": "string"
+                  },
+                  "start_frame": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_frame": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "pause_after_frames": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "notes": {
+                    "type": "string"
+                  },
+                  "required_frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "الفريمات التي يحتاجها النص عند سرعة الراوي المعلنة. إن زادت على المتاح فالمشهد مضغوط."
+                  }
                 }
               }
             }
@@ -171,25 +477,58 @@
         "music": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["present"],
+          "required": [
+            "present"
+          ],
           "properties": {
-            "present": { "type": "boolean" },
-            "notes": { "type": "string" },
-            "instruments": { "type": "array", "items": { "type": "string" } },
-            "maqam": { "type": "string" },
-            "start_frame": { "type": "integer", "minimum": 0 },
-            "end_frame": { "type": "integer", "minimum": 1 },
-            "level_lufs": { "type": "number" },
+            "present": {
+              "type": "boolean"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "instruments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maqam": {
+              "type": "string"
+            },
+            "start_frame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_frame": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "level_lufs": {
+              "type": "number"
+            },
             "silences": {
               "type": "array",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["start_frame", "end_frame", "reason"],
+                "required": [
+                  "start_frame",
+                  "end_frame",
+                  "reason"
+                ],
                 "properties": {
-                  "start_frame": { "type": "integer", "minimum": 0 },
-                  "end_frame": { "type": "integer", "minimum": 1 },
-                  "reason": { "type": "string" }
+                  "start_frame": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_frame": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
                 }
               }
             }
@@ -200,26 +539,94 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "cue", "frame"],
+            "required": [
+              "id",
+              "cue",
+              "frame"
+            ],
             "properties": {
-              "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-              "cue": { "type": "string" },
-              "frame": { "type": "integer", "minimum": 0 },
-              "level_db": { "type": "number" },
-              "source": { "type": "string" }
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "cue": {
+                "type": "string"
+              },
+              "frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "level_db": {
+                "type": "number"
+              },
+              "source": {
+                "type": "string"
+              }
             }
           }
         },
         "loudness": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["target_lufs", "true_peak_dbtp"],
+          "required": [
+            "target_lufs",
+            "true_peak_dbtp"
+          ],
           "properties": {
-            "target_lufs": { "type": "number" },
-            "true_peak_dbtp": { "type": "number", "maximum": -1 },
-            "measured_lufs": { "type": "number" },
-            "measured_dbtp": { "type": "number" },
-            "notes": { "type": "string" }
+            "target_lufs": {
+              "type": "number"
+            },
+            "true_peak_dbtp": {
+              "type": "number",
+              "maximum": -1
+            },
+            "measured_lufs": {
+              "type": "number"
+            },
+            "measured_dbtp": {
+              "type": "number"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "dialogue": {
+          "type": "array",
+          "description": "حوار الشخصيات (منفصل عن تعليق الراوي).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "character",
+              "text",
+              "start_frame",
+              "end_frame"
+            ],
+            "properties": {
+              "character": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "start_frame": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_frame": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "notes": {
+                "type": "string"
+              },
+              "required_frames": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "الفريمات التي يحتاجها السطر عند سرعة الكلام المعلنة."
+              }
+            }
           }
         }
       }
@@ -229,14 +636,36 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "start_frame", "end_frame", "action"],
+        "required": [
+          "id",
+          "start_frame",
+          "end_frame",
+          "action"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "start_frame": { "type": "integer", "minimum": 0 },
-          "end_frame": { "type": "integer", "minimum": 1 },
-          "action": { "type": "string" },
-          "camera_note": { "type": "string" },
-          "layer_ids": { "type": "array", "items": { "type": "string" } }
+          "id": {
+            "type": "string"
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string"
+          },
+          "camera_note": {
+            "type": "string"
+          },
+          "layer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -244,21 +673,82 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "acceptance": { "type": "array", "items": { "type": "string" } },
+        "acceptance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "checks": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "status"],
+            "required": [
+              "name",
+              "status"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "status": { "enum": ["pass", "fail", "pending"] },
-              "note": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "pending"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
             }
           }
+        },
+        "blocking": {
+          "type": "string",
+          "description": "رمز تعارض يمنع التنفيذ حتى يُحسم، مثل narration_overflow"
+        },
+        "blocking_note": {
+          "type": "string"
         }
       }
+    },
+    "derivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "من أين جاء الملف، وأي الحقول مستنتجة لا منقولة من السكريبت.",
+      "properties": {
+        "source": {
+          "enum": [
+            "script_parse",
+            "hand_authored",
+            "summarized"
+          ]
+        },
+        "camera_mapping": {
+          "type": "string"
+        },
+        "inferred": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "needs_directing": {
+          "type": "boolean",
+          "description": "الوصف في السكريبت مجمّع: المشهد يحتاج قرار إخراجي قبل التنفيذ"
+        },
+        "note": {
+          "type": "string"
+        },
+        "script_file": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ]
     }
   }
 }

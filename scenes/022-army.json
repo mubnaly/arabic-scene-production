@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 22,
+    "id": "022-army",
+    "title": "تصاعد التوتر نحو معركة هراة",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 22,
+      "line": "عام 384هـ؛ سهل هراة الشاسع، السماء ملبدة بغيوم رمادية ثقيلة تنذر بعاصفة. جيش ضخم للمتمردين بقيادة (أبي علي السيمجوري وفائق) يملأ الأفق بالرايات الحمراء والصفراء."
+    },
+    "duration_s": 12.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A",
+    "style_notes": "تصاعد التوتر نحو معركة هراة"
+  },
+  "camera": {
+    "move": "aerial_wide",
+    "start_frame": 0,
+    "end_frame": 360,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "03:10 - 03:22"
+    },
+    "notes": "نص السكريبت: لقطة جوية عريضة جداً تُظهر ضخامة جيش المتمردين مقارنة بجيش سبكتكين ومحمود."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/022_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/022_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/022_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/022_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "cloth",
+      "kind": "rig",
+      "source": "plates/022_cloth.png",
+      "depth": 0.72,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "flutter"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "cloth_flutter",
+      "type": "cloth_flutter",
+      "start_frame": 0,
+      "end_frame": 360,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "لكن الاختبار الحقيقي لمحمود جاء عام ثلاثمائة وأربعة وثمانين للهجرة في معركة 'هراة'... حين ثار قادة خراسان على الأمير الساماني، فاستنجد بسبكتكين وابنه.",
+          "start_frame": 0,
+          "end_frame": 296,
+          "required_frames": 296
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "صوت رياح تصفق الرايات (`War banners flapping violently in wind`) + دقات قلب بطيئة تتسارع."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "War banners flapping violently in wind",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 98,
+      "action": "سهل هراة الشاسع، السماء ملبدة بغيوم رمادية ثقيلة تنذر بعاصفة"
+    },
+    {
+      "id": "b2",
+      "start_frame": 98,
+      "end_frame": 240,
+      "action": "جيش ضخم للمتمردين بقيادة (أبي علي السيمجوري وفائق) يملأ الأفق بالرايات الحمراء والصفراء"
+    },
+    {
+      "id": "b3",
+      "start_frame": 240,
+      "end_frame": 360,
+      "action": "لقطة جوية عريضة جداً تُظهر ضخامة جيش المتمردين مقارنة بجيش سبكتكين ومحمود"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة جوية عريضة جداً تُظهر ضخامة جيش المتمردين مقارنة بجيش سبكتكين ومحمود. → aerial_wide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 360 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

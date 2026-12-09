@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 13,
+    "id": "013-map",
+    "title": "مرت سنوات",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 13,
+      "line": "مرت سنوات؛ داخل قاعة القيادة في قلعة غزنة، خرائط جلدية معلقة على الجدران الحجرية، موقد نار يشتعل في الزاوية. **سبكتكين** (المؤسس الحقيقي بعد ألب تكين) يقف شامخاً ينظر إلى خريطة الهند."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "push_in",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "01:47 - 01:57"
+    },
+    "notes": "نص السكريبت: تقريب بطيء نحو ظهر سبكتكين ثم التفاف لإظهار ملامحه الصارمة."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/013_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/013_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/013_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/night_cool.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "sparks",
+      "type": "sparks",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "وبعد رحيل ألب تكين، آلت القيادة إلى صهره وقائده الأبرز: أبو منصور سبكتكين... الرجل الذي وضع الحجر الأساس للدولة الغزنوية.",
+          "start_frame": 0,
+          "end_frame": 257,
+          "required_frames": 257
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "صوت طقطقة الحطب في الموقد (`Firewood crackling`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Firewood crackling",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 127,
+      "action": "داخل قاعة القيادة في قلعة غزنة، خرائط جلدية معلقة على الجدران الحجرية، موقد نار يشتعل في الزاوية"
+    },
+    {
+      "id": "b2",
+      "start_frame": 127,
+      "end_frame": 223,
+      "action": "**سبكتكين** (المؤسس الحقيقي بعد ألب تكين) يقف شامخاً ينظر إلى خريطة الهند"
+    },
+    {
+      "id": "b3",
+      "start_frame": 223,
+      "end_frame": 300,
+      "action": "تقريب بطيء نحو ظهر سبكتكين ثم التفاف لإظهار ملامحه الصارمة"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تقريب بطيء نحو ظهر سبكتكين ثم التفاف لإظهار ملامحه الصارمة. → push_in",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 12,
+    "id": "012-cavalry",
+    "title": "قافلة فرسان ألب تكين تشق طريقها وسط الممرات…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 12,
+      "line": "قافلة فرسان ألب تكين تشق طريقها وسط الممرات الجبلية الوعرة المغطاة بالثلوج الكثيفة، ومن بعيد تلوح على قمة صخرية قلعة **غَزْنَة** الحصينة بأبراجها الطينية والحجرية."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B"
+  },
+  "camera": {
+    "move": "aerial_wide",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "01:37 - 01:47"
+    },
+    "notes": "نص السكريبت: لقطة جوية واسعة تتبع مسير الجيش نحو القلعة."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/012_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/012_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/012_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/012_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "انطلق ألب تكين نحو الجنوب، لينتزع مدينة 'غَزْنَة' الحصينة في قلب جبال أفغانستان... ويجعل منها نواة دولةٍ جديدة.",
+          "start_frame": 0,
+          "end_frame": 231,
+          "required_frames": 231
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "دخول موسيقى حماسية هادئة تبشر ببداية جديدة (`Hopeful epic strings building up`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Hopeful epic strings building up",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 238,
+      "action": "قافلة فرسان ألب تكين تشق طريقها وسط الممرات الجبلية الوعرة المغطاة بالثلوج الكثيفة، ومن بعيد تلوح على قمة صخرية قلعة **غَزْنَة** الحصينة بأبراجها الطينية والحجرية"
+    },
+    {
+      "id": "b2",
+      "start_frame": 238,
+      "end_frame": 300,
+      "action": "لقطة جوية واسعة تتبع مسير الجيش نحو القلعة"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة جوية واسعة تتبع مسير الجيش نحو القلعة. → aerial_wide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

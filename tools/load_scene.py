@@ -102,6 +102,12 @@ def consistency(data: dict) -> tuple[dict, list[str]]:
         if seconds <= 0 or words == 0:
             warn.append("سطر تعليق بطول صفري أو بلا كلمات")
             continue
+        need = line.get("required_frames")
+        if need and need > (line["end_frame"] - line["start_frame"]):
+            warn.append(
+                f"سطر التعليق «{line['text'][:24]}»: يحتاج {need} فريم عند {narration.get('wpm', '?')} كلمة/دقيقة، "
+                f"والمتاح {line['end_frame'] - line['start_frame']} فريم — المشهد مضغوط"
+            )
         implied_wpm = words / seconds * 60
         if not NARRATION_WPM_RANGE[0] <= implied_wpm <= NARRATION_WPM_RANGE[1]:
             warn.append(

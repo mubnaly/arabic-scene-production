@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 21,
+    "id": "021-army",
+    "title": "عاصفة ثلجية مفاجئة تضرب جيش جيبال في الجبال",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 21,
+      "line": "عاصفة ثلجية مفاجئة تضرب جيش جيبال في الجبال؛ الجنود الهنود يرتجفون من البرد القارس وسط الضباب الكثيف، بينما يقف سبكتكين ومحمود على تلة مرتفعة يراقبان انهيار العدو."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "static",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "03:00 - 03:10"
+    },
+    "notes": "نص السكريبت: حركة بطيئة تستعرض تجمد جيش العدو. | لم يُذكر في السكريبت حركة صريحة: اعتُبرت ثابتة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/021_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/021_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/021_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/021_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "smoke",
+      "type": "smoke",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "snow",
+      "type": "snow",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [
+      {
+        "text": "انظر يا محمود... الطبيعة نفسها تحارب معنا اليوم. الهجوم الآن!",
+        "start_frame": 0,
+        "end_frame": 129,
+        "required_frames": 129,
+        "character": "سبكتكين"
+      }
+    ],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "عواء عاصفة ثلجية (`Howling blizzard wind`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Howling blizzard wind",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 67,
+      "action": "عاصفة ثلجية مفاجئة تضرب جيش جيبال في الجبال"
+    },
+    {
+      "id": "b2",
+      "start_frame": 67,
+      "end_frame": 250,
+      "action": "الجنود الهنود يرتجفون من البرد القارس وسط الضباب الكثيف، بينما يقف سبكتكين ومحمود على تلة مرتفعة يراقبان انهيار العدو"
+    },
+    {
+      "id": "b3",
+      "start_frame": 250,
+      "end_frame": 300,
+      "action": "حركة بطيئة تستعرض تجمد جيش العدو"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "حركة بطيئة تستعرض تجمد جيش العدو. → static",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

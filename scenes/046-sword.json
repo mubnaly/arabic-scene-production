@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 46,
+    "id": "046-sword",
+    "title": "قاعة الاستقبال في نيسابور",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 46,
+      "line": "قاعة الاستقبال في نيسابور؛ مبعوث الخليفة العباسي يقف أمام سبكتكين ومحمود، يقرأ من مرسوم ملكي مختوم بالذهب، ويسلم محموداً سيفاً مرصعاً ولقب **\"سيف الدولة\"**."
+    },
+    "duration_s": 12.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "tilt_up",
+    "start_frame": 0,
+    "end_frame": 360,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "06:47 - 06:59"
+    },
+    "notes": "نص السكريبت: حركة صاعدة بطيئة (Tilt Up) من السيف المرصع إلى وجه محمود الواثق."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/046_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/046_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/046_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/night_cool.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": "text",
+    "lines": [
+      {
+        "id": "title_1",
+        "text": "سيف الدولة",
+        "start_frame": 198,
+        "end_frame": 354,
+        "font": "Amiri-Regular",
+        "size_px": 96,
+        "direction": "rtl",
+        "tashkeel": false,
+        "justify": "spaces",
+        "position": "center",
+        "notes": "عنوان على الشاشة مذكور في السكريبت: يُسطَّر بمحرك خطوط، لا يُولَّد بالصورة"
+      }
+    ],
+    "notes": "نص من السكريبت"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "مكافأةً لهذا النصر الساحق، لقّب الخليفة العباسي والدَه بـ 'ناصر الدين'، ولقّب محموداً بـ 'سيف الدولة'... ومنذ تلك اللحظة، أدرك ملوك الشرق أن قائداً لا يُقهر قد وُلد.",
+          "start_frame": 0,
+          "end_frame": 360,
+          "required_frames": 360
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "موسيقى ملكية مهيبة (`Majestic royal brass and strings`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Majestic royal brass and strings",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 42,
+      "action": "قاعة الاستقبال في نيسابور"
+    },
+    {
+      "id": "b2",
+      "start_frame": 42,
+      "end_frame": 255,
+      "action": "مبعوث الخليفة العباسي يقف أمام سبكتكين ومحمود، يقرأ من مرسوم ملكي مختوم بالذهب، ويسلم محموداً سيفاً مرصعاً ولقب **\"سيف الدولة\"**"
+    },
+    {
+      "id": "b3",
+      "start_frame": 255,
+      "end_frame": 360,
+      "action": "حركة صاعدة بطيئة (Tilt Up) من السيف المرصع إلى وجه محمود الواثق"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "حركة صاعدة بطيئة (Tilt Up) من السيف المرصع إلى وجه محمود الواثق. → tilt_up",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 360 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

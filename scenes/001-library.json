@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 1,
+    "id": "001-library",
+    "title": "غرفة حجرية قديمة ومظلمة في بغداد",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 1,
+      "line": "غرفة حجرية قديمة ومظلمة في بغداد، مكتبة خشبية ضخمة تمتد للسقف مملوءة بالمخطوطات. نافذة مقوسة مفتوحة تطل على سماء ليلية ملبدة بالغيوم وقمر مكتمل باهت. شمعة وحيدة على مكتب خشبي تذوب ببطء."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "push_in",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:00 - 00:10"
+    },
+    "notes": "نص السكريبت: لقطة ثابتة واسعة (Wide Static Shot) تبدأ ببطء شديد (Slow Push-in) نحو المكتب. الستارة الشفافة تتمايل بفعل نسمة هواء باردة."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/001_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/001_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/001_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "light",
+      "kind": "light",
+      "source": "procedural:volumetric_light",
+      "depth": 0.25,
+      "blend": "screen",
+      "opacity": 0.35,
+      "motion": "static"
+    },
+    {
+      "id": "cloth",
+      "kind": "rig",
+      "source": "plates/001_cloth.png",
+      "depth": 0.72,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "flutter"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/night_cool.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "volumetric_light",
+      "type": "volumetric_light",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "cloth_flutter",
+      "type": "cloth_flutter",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [],
+    "music": {
+      "present": false,
+      "instruments": [],
+      "silences": [],
+      "notes": "**صمت موسيقي تام**. يُسمع فقط صوت رياح ليلية باردة (`Soft cold night wind`) وطقطقة خفيفة لفتيل الشمعة (`Subtle candle crackle`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Soft cold night wind",
+        "frame": 0,
+        "source": "script"
+      },
+      {
+        "id": "sfx_2",
+        "cue": "Subtle candle crackle",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 132,
+      "action": "غرفة حجرية قديمة ومظلمة في بغداد، مكتبة خشبية ضخمة تمتد للسقف مملوءة بالمخطوطات"
+    },
+    {
+      "id": "b2",
+      "start_frame": 132,
+      "end_frame": 244,
+      "action": "نافذة مقوسة مفتوحة تطل على سماء ليلية ملبدة بالغيوم وقمر مكتمل باهت"
+    },
+    {
+      "id": "b3",
+      "start_frame": 244,
+      "end_frame": 300,
+      "action": "شمعة وحيدة على مكتب خشبي تذوب ببطء"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة ثابتة واسعة (Wide Static Shot) تبدأ ببطء شديد (Slow Push-in) نحو المكتب. ال → push_in",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 2,
+    "id": "002-hand",
+    "title": "لقطة مقربة جداً (Extreme Close-Up) ليد المؤرخ…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 2,
+      "line": "لقطة مقربة جداً (Extreme Close-Up) ليد المؤرخ المسن (العتبي) المجعدة؛ يغمس قلم قصب مشقوق في محبرة نحاسية، فتتطاير قطرة حبر صغيرة وتسقط ببطء على ورقة بردي خشنة."
+    },
+    "duration_s": 8.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A"
+  },
+  "camera": {
+    "move": "parallax_slide",
+    "start_frame": 0,
+    "end_frame": 240,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:10 - 00:18"
+    },
+    "notes": "نص السكريبت: تتبع حركة اليد (Macro Tracking Shot) وهي تخط عبارة *\"بسم الله الرحمن الرحيم\"* بخط النسخ العربي الأصيل. | دوران/تتبع في السكريبت: يُنفَّذ كإزاحة parallax على طبقات المشهد بسرعات مختلفة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/002_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/002_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/002_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/002_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "في ليلةٍ باردة... من ليالي القرن الرابع الهجري...",
+          "start_frame": 90,
+          "end_frame": 193,
+          "required_frames": 103
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": false,
+      "instruments": [],
+      "silences": [],
+      "notes": "لا تزال الموسيقى غائبة. الصوت الوحيد هو احتكاك القصب الخشن بورق البردي (`Crisp reed pen scratching on rough parchment`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Crisp reed pen scratching on rough parchment",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 64,
+      "action": "لقطة مقربة جداً (Extreme Close-Up) ليد المؤرخ المسن (العتبي) المجعدة"
+    },
+    {
+      "id": "b2",
+      "start_frame": 64,
+      "end_frame": 146,
+      "action": "يغمس قلم قصب مشقوق في محبرة نحاسية، فتتطاير قطرة حبر صغيرة وتسقط ببطء على ورقة بردي خشنة"
+    },
+    {
+      "id": "b3",
+      "start_frame": 146,
+      "end_frame": 240,
+      "action": "تتبع حركة اليد (Macro Tracking Shot) وهي تخط عبارة *\"بسم الله الرحمن الرحيم\"* بخط النسخ العربي الأصيل"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تتبع حركة اليد (Macro Tracking Shot) وهي تخط عبارة *\"بسم الله الرحمن الرحيم\"* بخ → parallax_slide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 240 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

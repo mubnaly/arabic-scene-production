@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 19,
+    "id": "019-sword",
+    "title": "مشهد ليلي تأملي",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 19,
+      "line": "المساء في غزنة؛ محمود (15 عاماً) يجلس وحده فوق سطح أحد أبراج القلعة بعد يوم تدريب شاق، ينظر إلى النجوم المتلألئة فوق جبال أفغانستان، وإلى جانبه سيفه الفولاذي الأول."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A",
+    "style_notes": "مشهد ليلي تأملي"
+  },
+  "camera": {
+    "move": "static",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "02:41 - 02:51"
+    },
+    "notes": "نص السكريبت: لقطة بعيدة تُظهر صغر حجم الإنسان أمام عظمة الجبال والسماء. | لم يُذكر في السكريبت حركة صريحة: اعتُبرت ثابتة"
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/019_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/019_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/019_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/019_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "كان الفتى ينظر إلى ما وراء تلك الجبال الشاهقة... ويسأل نفسه: متى يحين وقت العبور؟",
+          "start_frame": 0,
+          "end_frame": 193,
+          "required_frames": 193
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "عود"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "**صمت كامل لمدة 5 ثوانٍ** يُسمع فيه فقط صوت رياح الجبل البعيدة (`Distant mountain wind`)، ثم يدخل لحن بيانو/عود هادئ جداً."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Distant mountain wind",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 30,
+      "action": "المساء في غزنة"
+    },
+    {
+      "id": "b2",
+      "start_frame": 30,
+      "end_frame": 232,
+      "action": "محمود (15 عاماً) يجلس وحده فوق سطح أحد أبراج القلعة بعد يوم تدريب شاق، ينظر إلى النجوم المتلألئة فوق جبال أفغانستان، وإلى جانبه سيفه الفولاذي الأول"
+    },
+    {
+      "id": "b3",
+      "start_frame": 232,
+      "end_frame": 300,
+      "action": "لقطة بعيدة تُظهر صغر حجم الإنسان أمام عظمة الجبال والسماء"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة بعيدة تُظهر صغر حجم الإنسان أمام عظمة الجبال والسماء. → static",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

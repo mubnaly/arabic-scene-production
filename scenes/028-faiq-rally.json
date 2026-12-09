@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 28,
+    "id": "028-faiq-rally",
+    "title": "مشهد 028: قائد المتمردين",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 28,
+      "line": "قائد المتمردين (فائق) يصرخ في جنوده بالثبات.",
+      "block_from": 26,
+      "block_to": 45,
+      "block_note": "تتابع معركة هراة (20 لقطة قتالية متتالية)"
+    },
+    "duration_s": 9.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B",
+    "style_notes": "تتابع معركة هراة (20 لقطة قتالية متتالية)"
+  },
+  "camera": {
+    "move": "unassigned",
+    "start_frame": 0,
+    "end_frame": 270,
+    "intensity": "unassigned",
+    "params": {
+      "script_timecode": "04:05 - 04:14",
+      "duration_source": "محسوبة: 180 ثانية ÷ 20 لقطة = 9 ثوانٍ (والسكريبت يقول 8–9 لكل لقطة)"
+    },
+    "notes": "السكريبت يعطي هذه اللقطة سطرًا واحدًا داخل بلوك 026–045، ولا يحدد لها كاميرا ولا سرعة ولا مدة مستقلة. الحركة تحتاج قرارًا إخراجيًا قبل التنفيذ.",
+    "needs_directing": true
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/028_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/028_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/028_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/028_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "الموسيقى غير محددة لكل لقطة داخل البلوك. الافتراض التشغيلي: موسيقى معركة متصلة على امتداد البلوك، والتفصيل يُقرَّر عند التنفيذ."
+    },
+    "sfx": [],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 270,
+      "action": "قائد المتمردين (فائق) يصرخ في جنوده بالثبات"
+    }
+  ],
+  "derivation": {
+    "source": "summarized",
+    "script_file": "500_1_001_100",
+    "needs_directing": true,
+    "note": "وصف السكريبت لهذه اللقطة سطر واحد مجمّع داخل بلوك قتالي من 20 لقطة (026–045, 180 ثانية). لا كاميرا ولا صوت ولا توقيت لكل لقطة في المصدر. المدة والتايم كود محسوبان بالتوزيع المتساوي، وكل ما زاد على السطر منقول من قوالب السكيما لا من السكريبت. الفجوة مقصودة أن تظهر، لا أن تُغطى.",
+    "camera_mapping": "غير محدد في السكريبت → unassigned",
+    "inferred": [
+      "duration",
+      "shot_timecode",
+      "camera",
+      "camera_intensity",
+      "layers",
+      "effects",
+      "beats",
+      "music_level",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "قرار إخراجي لكل لقطة (كاميرا/مدة/صوت)",
+        "status": "pending",
+        "note": "مشهد مجمّع: لا يُنفَّذ قبل تحديد الكاميرا والمدة والصوت"
+      },
+      {
+        "name": "المدة 270 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

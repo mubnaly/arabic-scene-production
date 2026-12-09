@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 6,
+    "id": "006-battle",
+    "title": "الكاميرا ترتفع من ساحة المعركة وتخترق السحب…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 6,
+      "line": "الكاميرا ترتفع من ساحة المعركة وتخترق السحب السوداء لتكشف عن قمم جبال هندوكوش الثلجية الشاهقة، يتوسط الشاشة عنوان الفيلم بخط عربي ذهبي بارز تحيط به شرارات متطايرة: **\"ملحمة محمود الغزنوي: كاسر الأصنام\"**."
+    },
+    "duration_s": 12.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B"
+  },
+  "camera": {
+    "move": "aerial_wide",
+    "start_frame": 0,
+    "end_frame": 360,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:39 - 00:51"
+    },
+    "notes": "نص السكريبت: تحليق جوي صاعد (Ascending Aerial Shot)."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/006_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/006_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/006_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/006_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "sparks",
+      "type": "sparks",
+      "start_frame": 0,
+      "end_frame": 360,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "snow",
+      "type": "snow",
+      "start_frame": 0,
+      "end_frame": 360,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": "text",
+    "lines": [
+      {
+        "id": "title_1",
+        "text": "ملحمة محمود الغزنوي: كاسر الأصنام",
+        "start_frame": 198,
+        "end_frame": 354,
+        "font": "Amiri-Regular",
+        "size_px": 96,
+        "direction": "rtl",
+        "tashkeel": false,
+        "justify": "spaces",
+        "position": "center",
+        "notes": "عنوان على الشاشة مذكور في السكريبت: يُسطَّر بمحرك خطوط، لا يُولَّد بالصورة"
+      }
+    ],
+    "notes": "نص من السكريبت"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "ذروة اللحن الملحمي للفيلم (`Full epic orchestral & Ney climax`) ثم ينخفض تدريجياً في الثانية 00:49."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Full epic orchestral & Ney climax",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 303,
+      "action": "الكاميرا ترتفع من ساحة المعركة وتخترق السحب السوداء لتكشف عن قمم جبال هندوكوش الثلجية الشاهقة، يتوسط الشاشة عنوان الفيلم بخط عربي ذهبي بارز تحيط به شرارات متطايرة: **\"ملحمة محمود ا"
+    },
+    {
+      "id": "b2",
+      "start_frame": 303,
+      "end_frame": 360,
+      "action": "تحليق جوي صاعد (Ascending Aerial Shot)"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تحليق جوي صاعد (Ascending Aerial Shot). → aerial_wide",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 360 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

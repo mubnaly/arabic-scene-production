@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 25,
+    "id": "025-face",
+    "title": "آلاف الفرسان المدرعين يندفعون خلف محمود…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 25,
+      "line": "آلاف الفرسان المدرعين يندفعون خلف محمود كطوفان بشري؛ حوافر الخيول تثير جداراً من الغبار، والرماح موجهة للأمام كغابة من الفولاذ."
+    },
+    "duration_s": 10.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B"
+  },
+  "camera": {
+    "move": "ground_level_tracking",
+    "start_frame": 0,
+    "end_frame": 300,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "03:37 - 03:47"
+    },
+    "notes": "نص السكريبت: كاميرا منخفضة جداً (Ground-level Tracking Shot) تجري تحت مستوى رماح الفرسان."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/025_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/025_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/025_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/025_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "dust",
+      "kind": "particle",
+      "source": "procedural:dust",
+      "depth": 0.35,
+      "blend": "add",
+      "opacity": 0.35,
+      "motion": "static"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "dust",
+      "type": "dust",
+      "start_frame": 0,
+      "end_frame": 300,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "هدير الأرض تحت أقدام الخيول (`Thunderous cavalry charge rumble`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Thunderous cavalry charge rumble",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 77,
+      "action": "آلاف الفرسان المدرعين يندفعون خلف محمود كطوفان بشري"
+    },
+    {
+      "id": "b2",
+      "start_frame": 77,
+      "end_frame": 187,
+      "action": "حوافر الخيول تثير جداراً من الغبار، والرماح موجهة للأمام كغابة من الفولاذ"
+    },
+    {
+      "id": "b3",
+      "start_frame": 187,
+      "end_frame": 300,
+      "action": "كاميرا منخفضة جداً (Ground-level Tracking Shot) تجري تحت مستوى رماح الفرسان"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "كاميرا منخفضة جداً (Ground-level Tracking Shot) تجري تحت مستوى رماح الفرسان. → ground_level_tracking",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 300 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

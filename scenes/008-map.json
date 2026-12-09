@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 8,
+    "id": "008-map",
+    "title": "على نفس الخريطة",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 8,
+      "line": "على نفس الخريطة، تبدأ شروخ حمراء متوهجة بالظهور في قلب بخارى وتنتشر كالبرق في أرجاء خراسان، وتتصاعد سحب دخان سوداء من المدن المتمردة."
+    },
+    "duration_s": 9.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "C"
+  },
+  "camera": {
+    "move": "push_in",
+    "start_frame": 0,
+    "end_frame": 270,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "01:01 - 01:10"
+    },
+    "notes": "نص السكريبت: تقريب نحو الشروخ الحمراء."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/008_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/008_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/008_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/008_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "smoke",
+      "type": "smoke",
+      "start_frame": 0,
+      "end_frame": 270,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "sparks",
+      "type": "sparks",
+      "start_frame": 0,
+      "end_frame": 270,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "كانت الدولة السامانية العظيمة تترنح تحت وطأة المؤامرات، وصراع الأمراء الصغار على كرسي الحكم...",
+          "start_frame": 0,
+          "end_frame": 180,
+          "required_frames": 180
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "صوت تشقق صخور وأرض تتصدع (`Deep earth cracking sound`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Deep earth cracking sound",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 228,
+      "action": "على نفس الخريطة، تبدأ شروخ حمراء متوهجة بالظهور في قلب بخارى وتنتشر كالبرق في أرجاء خراسان، وتتصاعد سحب دخان سوداء من المدن المتمردة"
+    },
+    {
+      "id": "b2",
+      "start_frame": 228,
+      "end_frame": 270,
+      "action": "تقريب نحو الشروخ الحمراء"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تقريب نحو الشروخ الحمراء. → push_in",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 270 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

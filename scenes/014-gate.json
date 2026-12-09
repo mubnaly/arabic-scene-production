@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 14,
+    "id": "014-gate",
+    "title": "مشهد عاطفي إنساني",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 14,
+      "line": "ليلة عاشوراء (10 محرم 361هـ)؛ سماء صافية يتوسطها بدر ساطع يغمر قلعة غزنة بنور فضي هادئ. داخل جناح القصر، سبكتكين يقف عند الشرفة ينظر إلى القمر بقلب يفيض بالدعاء والأمل، ثم يلتفت حين تُفتح الباب."
+    },
+    "duration_s": 12.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "A",
+    "style_notes": "مشهد عاطفي إنساني"
+  },
+  "camera": {
+    "move": "static",
+    "start_frame": 0,
+    "end_frame": 360,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "01:57 - 02:09"
+    },
+    "notes": "نص السكريبت: لقطة ثابتة لمدة 6 ثوانٍ وهو ينظر للقمر، ثم حركة ناعمة نحو الباب."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/014_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/014_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/014_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/014_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "light",
+      "kind": "light",
+      "source": "procedural:volumetric_light",
+      "depth": 0.25,
+      "blend": "screen",
+      "opacity": 0.35,
+      "motion": "static"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "volumetric_light",
+      "type": "volumetric_light",
+      "start_frame": 0,
+      "end_frame": 360,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "ناي"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "لحن ناي رقيق جداً ومؤثر (`Soft emotional Ney flute solo`) + صوت نسيم الليل."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Soft emotional Ney flute solo",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 53,
+      "action": "ليلة عاشوراء (10 محرم 361هـ)"
+    },
+    {
+      "id": "b2",
+      "start_frame": 53,
+      "end_frame": 160,
+      "action": "سماء صافية يتوسطها بدر ساطع يغمر قلعة غزنة بنور فضي هادئ"
+    },
+    {
+      "id": "b3",
+      "start_frame": 160,
+      "end_frame": 360,
+      "action": "داخل جناح القصر، سبكتكين يقف عند الشرفة ينظر إلى القمر بقلب يفيض بالدعاء والأمل، ثم يلتفت حين تُفتح الباب"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "لقطة ثابتة لمدة 6 ثوانٍ وهو ينظر للقمر، ثم حركة ناعمة نحو الباب. → static",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 360 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

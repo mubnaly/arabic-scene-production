@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 5,
+    "id": "005-cavalry",
+    "title": "لقطة بطيئة (Super Slow Motion) للسلطان محمود…",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 5,
+      "line": "لقطة بطيئة (Super Slow Motion) للسلطان محمود على صهوة جواده الأسود المدرع؛ شرارات النار تتطاير من حوله، عباءته القرمزية تتمزق أطرافها في الرياح، وقطرات المطر تختلط بالغبار على درعه الذهبي."
+    },
+    "duration_s": 8.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B"
+  },
+  "camera": {
+    "move": "push_in",
+    "start_frame": 0,
+    "end_frame": 240,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:31 - 00:39"
+    },
+    "notes": "نص السكريبت: تقريب سريع نحو عينيه (Zoom into Eyes) حيث ينعكس لهب المعركة داخل حدقتيه الحادتين."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/005_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/005_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "ground",
+      "kind": "plate",
+      "source": "plates/005_ground.png",
+      "depth": 0.45,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/005_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "dust",
+      "kind": "particle",
+      "source": "procedural:dust",
+      "depth": 0.35,
+      "blend": "add",
+      "opacity": 0.35,
+      "motion": "static"
+    },
+    {
+      "id": "cloth",
+      "kind": "rig",
+      "source": "plates/005_cloth.png",
+      "depth": 0.72,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "flutter"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/warm_dust.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "dust",
+      "type": "dust",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "sparks",
+      "type": "sparks",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    },
+    {
+      "id": "cloth_flutter",
+      "type": "cloth_flutter",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": false,
+      "wpm": 140,
+      "lines": []
+    },
+    "dialogue": [
+      {
+        "text": "والله لا أرجعُ حتى أُعلي كلمة الله، أو أُقتل دونها!",
+        "start_frame": 0,
+        "end_frame": 129,
+        "required_frames": 129,
+        "character": "صوت السلطان محمود"
+      }
+    ],
+    "music": {
+      "present": true,
+      "instruments": [
+        "أوركسترا"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "صوت الرعد والمطر الغزير (`Heavy rain and thunderclap`) مع موسيقى أوركسترالية ملحمية متصاعدة."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Heavy rain and thunderclap",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 66,
+      "action": "لقطة بطيئة (Super Slow Motion) للسلطان محمود على صهوة جواده الأسود المدرع"
+    },
+    {
+      "id": "b2",
+      "start_frame": 66,
+      "end_frame": 167,
+      "action": "شرارات النار تتطاير من حوله، عباءته القرمزية تتمزق أطرافها في الرياح، وقطرات المطر تختلط بالغبار على درعه الذهبي"
+    },
+    {
+      "id": "b3",
+      "start_frame": 167,
+      "end_frame": 240,
+      "action": "تقريب سريع نحو عينيه (Zoom into Eyes) حيث ينعكس لهب المعركة داخل حدقتيه الحادتين"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "تقريب سريع نحو عينيه (Zoom into Eyes) حيث ينعكس لهب المعركة داخل حدقتيه الحادتين → push_in",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 240 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}

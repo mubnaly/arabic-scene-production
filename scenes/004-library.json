@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 4,
+    "id": "004-library",
+    "title": "قطع مفاجئ",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 4,
+      "line": "انتقال صادم من هدوء المكتبة إلى جحيم ساحة معركة! سماء حمراء ملتهبة بالدخان، أرض طينية تهتز، وجدار من الرماح الفولاذية اللامعة يرتفع في وجه الفرسان."
+    },
+    "duration_s": 6.0,
+    "fps": 30,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "aspect": "16:9",
+    "style": "B",
+    "style_notes": "قطع مفاجئ (Hard Cut)"
+  },
+  "camera": {
+    "move": "whip_pan",
+    "start_frame": 0,
+    "end_frame": 180,
+    "intensity": "medium",
+    "params": {
+      "script_timecode": "00:25 - 00:31"
+    },
+    "notes": "نص السكريبت: حركة كاميرا مهتزة سريعة (Handheld Whip Pan) تندفع نحو صفوف الجيش."
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "plate",
+      "source": "plates/004_bg.png",
+      "depth": 0.1,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "static"
+    },
+    {
+      "id": "mid",
+      "kind": "plate",
+      "source": "plates/004_mid.png",
+      "depth": 0.3,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "parallax"
+    },
+    {
+      "id": "subject",
+      "kind": "subject",
+      "source": "plates/004_subject.png",
+      "depth": 0.7,
+      "blend": "normal",
+      "opacity": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "grade",
+      "kind": "grade",
+      "source": "grade/night_cool.cube",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.25,
+      "motion": "static"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "source": "procedural:grain",
+      "depth": 1.0,
+      "blend": "overlay",
+      "opacity": 0.03,
+      "motion": "static"
+    }
+  ],
+  "effects": [
+    {
+      "id": "smoke",
+      "type": "smoke",
+      "start_frame": 0,
+      "end_frame": 180,
+      "params": {},
+      "notes": "مستنتج من نص السكريبت؛ المعاملات تُضبط عند التنفيذ حسب docs/03"
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "lines": [],
+    "notes": "لا نص على الشاشة"
+  },
+  "audio": {
+    "narration": {
+      "present": true,
+      "wpm": 140,
+      "lines": [
+        {
+          "text": "بل أعاد رسم خرائط الشرق... بحدّ السيف!",
+          "start_frame": 0,
+          "end_frame": 90,
+          "required_frames": 90
+        }
+      ]
+    },
+    "dialogue": [],
+    "music": {
+      "present": true,
+      "instruments": [
+        "طبول حرب"
+      ],
+      "level_lufs": -28,
+      "silences": [],
+      "notes": "انفجار صوتي! طبول حرب ضخمة (`Massive Taiko and Middle Eastern war drums`) + صيحات آلاف المقاتلين (`Roaring army battle cry`)."
+    },
+    "sfx": [
+      {
+        "id": "sfx_1",
+        "cue": "Massive Taiko and Middle Eastern war drums",
+        "frame": 0,
+        "source": "script"
+      },
+      {
+        "id": "sfx_2",
+        "cue": "Roaring army battle cry",
+        "frame": 0,
+        "source": "script"
+      }
+    ],
+    "loudness": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "notes": "هدف البرنامج الكامل (يوتيوب). المشهد الفردي يُقاس أقل عند غياب الراوي."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 125,
+      "action": "انتقال صادم من هدوء المكتبة إلى جحيم ساحة معركة! سماء حمراء ملتهبة بالدخان، أرض طينية تهتز، وجدار من الرماح الفولاذية اللامعة يرتفع في وجه الفرسان"
+    },
+    {
+      "id": "b2",
+      "start_frame": 125,
+      "end_frame": 180,
+      "action": "حركة كاميرا مهتزة سريعة (Handheld Whip Pan) تندفع نحو صفوف الجيش"
+    }
+  ],
+  "derivation": {
+    "source": "script_parse",
+    "script_file": "500_1_001_100",
+    "camera_mapping": "حركة كاميرا مهتزة سريعة (Handheld Whip Pan) تندفع نحو صفوف الجيش. → whip_pan",
+    "inferred": [
+      "layers",
+      "effects",
+      "beats",
+      "narration_timing",
+      "sfx",
+      "slug",
+      "title"
+    ]
+  },
+  "qc": {
+    "acceptance": [
+      "مطابق لوصف السكريبت في الخلفية والحركة",
+      "مدة الفريمات مطابقة للسكريبت",
+      "الصوت كما ورد في السكريبت (بلا موسيقى إن نصّ على صمت)"
+    ],
+    "checks": [
+      {
+        "name": "المدة 180 فريم عند 30",
+        "status": "pending"
+      },
+      {
+        "name": "لا فريمات متطابقة متتالية",
+        "status": "pending"
+      },
+      {
+        "name": "الذروة الحقيقية ≤ ‎-1 dBTP",
+        "status": "pending"
+      }
+    ]
+  }
+}
