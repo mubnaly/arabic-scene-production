@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "scene": {
+    "number": 17,
+    "id": "017-training-yard",
+    "title": "ساحة التدريب",
+    "script_ref": {
+      "file": "500_1_001_100",
+      "scene": 17,
+      "line": "في ظهيرة نفس اليوم؛ ساحة التدريب الترابية، أشعة الشمس الحارقة تثير الغبار. محمود الفتى يمسك سيفاً خشبياً ثقيلاً بكلتا يديه، عرقه يتصبب، يصد ضربة عنيفة من مدربه الضخم، فتتراجع قدماه في التراب لكنه لا يسقط!"
+    },
+    "duration_s": 8.0,
+    "fps": 30,
+    "resolution": { "width": 1920, "height": 1080 },
+    "aspect": "16:9",
+    "style": "B",
+    "style_notes": "ستايل B: نهار حارق، تباين عالٍ، تراب أصفر، سماء باهتة. نفس لغة الحلقة الأولى."
+  },
+  "camera": {
+    "move": "composite",
+    "secondary_moves": ["handheld_float", "impact_shake"],
+    "start_frame": 0,
+    "end_frame": 240,
+    "intensity": "medium",
+    "params": {
+      "base_scale": 1.0,
+      "handheld_amp_px": 2.0,
+      "handheld_hz": 0.45,
+      "shake_start_frame": 90,
+      "shake_frames": 6,
+      "shake_amp_px": 12,
+      "shake_decay": 0.6,
+      "push_in": "لا يوجد push in — الكادر واسع ليحمل الجسمين كاملين"
+    },
+    "notes": "لقطة واحدة واسعة من مستوى منخفض قليلًا (كاميرا عند صدر الفتى) تحمل محمود ومدربه كاملين من الرأس للقدم. لا قطع داخل المشهد."
+  },
+  "layers": [
+    { "id": "sky", "kind": "plate", "source": "plates/017_sky.png", "depth": 0.08, "blend": "normal", "opacity": 1.0, "motion": "static", "blur_px": 4 },
+    { "id": "far_wall", "kind": "plate", "source": "plates/017_far_wall.png", "depth": 0.18, "blend": "normal", "opacity": 1.0, "motion": "parallax", "blur_px": 3 },
+    { "id": "ground", "kind": "plate", "source": "plates/017_ground_tiled.png", "depth": 0.35, "blend": "normal", "opacity": 1.0, "motion": "parallax", "blur_px": 0, "notes": "لوحة أرضية مكرّرة أفقيًا، تتسع لمسار انزلاق القدمين ٤٠ بكسل" },
+    { "id": "heat_band", "kind": "plate", "source": "procedural:heat_shimmer", "depth": 0.22, "blend": "normal", "opacity": 1.0, "motion": "displace", "blur_px": 0 },
+    { "id": "light_shafts", "kind": "light", "source": "procedural:volumetric_light", "depth": 0.25, "blend": "screen", "opacity": 0.35, "motion": "static", "blur_px": 0 },
+    { "id": "dust_far", "kind": "particle", "source": "procedural:dust_far", "depth": 0.3, "blend": "add", "opacity": 0.5, "motion": "static", "blur_px": 2 },
+    { "id": "trainer_body", "kind": "rig", "source": "rigs/trainer_swing.json", "depth": 0.7, "blend": "normal", "opacity": 1.0, "motion": "rig", "blur_px": 0 },
+    { "id": "trainer_robe", "kind": "rig", "source": "plates/017_trainer_robe.png", "depth": 0.7, "blend": "normal", "opacity": 1.0, "motion": "flutter", "blur_px": 0 },
+    { "id": "trainer_sword", "kind": "rig", "source": "parts/017_trainer_sword.png", "depth": 0.72, "blend": "normal", "opacity": 1.0, "motion": "rig", "blur_px": 0 },
+    { "id": "mahmud_body", "kind": "rig", "source": "rigs/mahmud_child_brace.json", "depth": 0.78, "blend": "normal", "opacity": 1.0, "motion": "rig", "blur_px": 0 },
+    { "id": "mahmud_sword", "kind": "rig", "source": "parts/017_mahmud_sword.png", "depth": 0.8, "blend": "normal", "opacity": 1.0, "motion": "rig", "blur_px": 0 },
+    { "id": "dust_near", "kind": "particle", "source": "procedural:dust_near", "depth": 0.95, "blend": "add", "opacity": 0.35, "motion": "static", "blur_px": 6 },
+    { "id": "grade", "kind": "grade", "source": "grade/warm_dust.cube", "depth": 1.0, "blend": "overlay", "opacity": 0.25, "motion": "static", "blur_px": 0 },
+    { "id": "grain", "kind": "grain", "source": "procedural:grain", "depth": 1.0, "blend": "overlay", "opacity": 0.03, "motion": "static", "blur_px": 0 }
+  ],
+  "effects": [
+    {
+      "id": "sun_dust",
+      "type": "dust",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": { "count": 520, "size_px": [1, 4], "speed_px_frame": [0.3, 1.2], "alpha": [0.05, 0.25], "light_masked": true },
+      "notes": "الغبار المعلّق في أعمدة الشمس. العتامة مضروبة بقناع الضوء، وأعلى في الشعاع."
+    },
+    {
+      "id": "shimmer",
+      "type": "heat_shimmer",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": { "amplitude_px": 2, "frequency_hz": 3, "band_top_pct": 45, "band_bottom_pct": 72, "cell_px": 48 },
+      "notes": "شريط فوق التراب فقط. لا يُطبَّق على وجوه الشخصيات."
+    },
+    {
+      "id": "light",
+      "type": "volumetric_light",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": { "direction_deg": 35, "screen_opacity": 0.35, "noise_octaves": 3, "source": "upper_left" },
+      "notes": "شمس الظهيرة من أعلى اليسار؛ الشعاع مقطوع عند أجسام الشخصيات."
+    },
+    {
+      "id": "robe",
+      "type": "cloth_flutter",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": { "layer": "trainer_robe", "amplitude_px": 6, "frequency_hz": 0.8, "wind_dir": "from_left", "mesh": [10, 10] },
+      "notes": "اتجاه الريح واحد مع الغبار: من اليسار."
+    },
+    {
+      "id": "dof",
+      "type": "depth_of_field",
+      "start_frame": 0,
+      "end_frame": 240,
+      "params": { "far_blur_px": 4, "near_blur_px": 10, "subject": ["mahmud_body", "trainer_body"] }
+    },
+    {
+      "id": "impact",
+      "type": "impact_frame",
+      "start_frame": 90,
+      "end_frame": 92,
+      "params": { "contrast_boost": 1.4, "flash_alpha": 0.3, "frames": 2 },
+      "notes": "فريمان عند اصطدام الخشب، مع بداية نبرة الصوت في الفريم ٩٠ بالضبط."
+    },
+    {
+      "id": "feet_dust",
+      "type": "dust",
+      "start_frame": 90,
+      "end_frame": 132,
+      "params": { "count": 140, "size_px": [4, 16], "speed_px_frame": [2, 7], "alpha": [0.15, 0.45], "origin": "feet", "gravity": 0.08, "life_frames": [18, 40] },
+      "notes": "انفجار غبار من تحت القدمين عند الصد، ثم يهبط."
+    }
+  ],
+  "text": {
+    "layer_id": null,
+    "notes": "لا يوجد نص عربي على الشاشة في هذا المشهد. عند إضافة أي نص لاحقًا: يُسطَّر بمحرك خطوط ويُركَّب كطبقة أخيرة بلا اهتزاز.",
+    "lines": []
+  },
+  "audio": {
+    "narration": { "present": false, "lines": [] },
+    "music": {
+      "present": false,
+      "instruments": [],
+      "notes": "بلا موسيقى في هذا المشهد. الموسيقى تعود في المشهد التالي.",
+      "silences": []
+    },
+    "sfx": [
+      { "id": "wood_impact", "cue": "ارتطام الخشب بقوة", "frame": 90, "level_db": -3, "source": "sfx/wood_impact_01.wav" },
+      { "id": "dust_burst", "cue": "انفجار غبار عند القدمين", "frame": 91, "level_db": -12, "source": "sfx/dust_burst_01.wav" },
+      { "id": "breath", "cue": "أنفاس متلاحقة (مستمر)", "frame": 0, "level_db": -18, "source": "sfx/breath_child_loop.wav" },
+      { "id": "wind", "cue": "ريح خفيفة (مستمر)", "frame": 0, "level_db": -26, "source": "sfx/desert_wind_loop.wav" },
+      { "id": "slide", "cue": "زحف القدمين في التراب", "frame": 96, "level_db": -10, "source": "sfx/dirt_slide_01.wav" }
+    ],
+    "loudness": {
+      "target_lufs": -19.0,
+      "true_peak_dbtp": -3.0,
+      "notes": "مشهد بلا راوي ولا موسيقى: مستواه أقل من هدف البرنامج الكامل (‎-14 LUFS على الفيديو كامل، ‎-1 dBTP). القيمة هنا من قياس مشهد ٢ المشابه: ‎-19.4 LUFS و‎-3.7 dBTP."
+    }
+  },
+  "beats": [
+    { "id": "b1", "start_frame": 0, "end_frame": 24, "action": "كادر تأسيسي واسع: أعمدة غبار في الشمس، الفتى والمدرب كاملين، المدرب أعلى كتلة وأبعد خطوة", "camera_note": "ثابت مع float خفيف", "layer_ids": ["sky", "ground", "trainer_body", "mahmud_body"] },
+    { "id": "b2", "start_frame": 24, "end_frame": 60, "action": "المدرب يرفع السيف في قوس من فوق لتحت، الكتف يبدأ الحركة", "camera_note": "float مستمر، لا حركة كاميرا أخرى", "layer_ids": ["trainer_body", "trainer_sword", "trainer_robe"] },
+    { "id": "b3", "start_frame": 60, "end_frame": 90, "action": "محمود يستقبل: الدراعان من الكتف، الجسم ينضغط لتحت ولورا، الركبتان تنثنيان", "camera_note": "استعداد للصدمة", "layer_ids": ["mahmud_body", "mahmud_sword"] },
+    { "id": "b4", "start_frame": 90, "end_frame": 96, "action": "لحظة الاصطدام: impact frame، اهتزاز كاميرا، انفجار غبار من القدمين", "camera_note": "shake ٦ فريم، ١٢ بكسل، تلاشٍ ٠٫٦", "layer_ids": ["mahmud_sword", "trainer_sword", "dust_near"] },
+    { "id": "b5", "start_frame": 96, "end_frame": 150, "action": "القدمان تزحفان في التراب ٤٠ بكسل وتتركان خطين، ثم تثبتان", "camera_note": "الكاميرا تبقى على محمود", "layer_ids": ["mahmud_body", "ground"] },
+    { "id": "b6", "start_frame": 150, "end_frame": 192, "action": "الصمود: الجسم ثابت في وضع منخفض، السيف ما زال مرفوعًا، الصدر يعلو ويهبط", "camera_note": "ثابت", "layer_ids": ["mahmud_body", "mahmud_sword"] },
+    { "id": "b7", "start_frame": 192, "end_frame": 240, "action": "عودة بطيئة للأعلى، قطرة عرق تنزل، الغبار يستقر", "camera_note": "float يهدأ تدريجيًا", "layer_ids": ["mahmud_body", "dust_near"] }
+  ],
+  "qc": {
+    "acceptance": [
+      "جسم كامل: محمود ومدربه كاملين من الرأس للقدم في كادر واحد، بلا أطراف مقطوعة",
+      "الفريم حيّ: غبار في الشمس، اهتزاز حراري، قماش، تنفس، عرق، ظل متغير — لا عنصر واحد فقط يتحرك",
+      "الحركة مع الفعل: الدفع من الكتف، الانضغاط لأسفل وللورا، زحف القدمين بخطين، ثم الصمود؛ والمدرب ينزل بقوس",
+      "الصوت: ارتطام الخشب في الفريم ٩٠ بالضبط، بلا موسيقى وبلا كلام",
+      "لا نص عربي على الشاشة"
+    ],
+    "checks": [
+      { "name": "مدة ٨ ثوانٍ بالضبط (٢٤٠ فريم عند ٣٠)", "status": "pending" },
+      { "name": "لا فريمات متطابقة متتالية غير مبرَّرة", "status": "pending" },
+      { "name": "متوسط نسبة البكسلات المتغيرة لكل فريم أعلى من ١٪", "status": "pending" },
+      { "name": "الذروة الحقيقية تحت ‎-1 dBTP", "status": "pending" },
+      { "name": "ارتطام الصوت في الفريم ٩٠ (±فريم)", "status": "pending" }
+    ]
+  }
+}
