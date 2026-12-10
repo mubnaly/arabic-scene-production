@@ -1,0 +1,59 @@
+{
+  "episode_id": "episode_001",
+  "scene_id": "scene_001_hill_sunset_v2",
+  "title": "Warrior on the hill at sunset — generated art, 5 depth planes",
+  "duration": 10.0,
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "setting": "rocky_hill_overlook",
+  "time": "sunset",
+  "assets_source": "Pollinations Classic API (model flux), free tier, 1 image / 45 s / IP, max 768x768 area, JPEG with corner logo",
+  "world": { "width": 2400, "height": 1350, "offset": [-240, -135] },
+  "camera": {
+    "handheld": 2.0,
+    "anchor": [1520, 990],
+    "keyframes": [
+      { "t": 0.0, "scale": 1.00, "x": 0, "y": 0 },
+      { "t": 10.0, "scale": 1.42, "x": -300, "y": -250 }
+    ]
+  },
+  "layers": [
+    { "id": "sky",        "src": "assets/gen/layers/layer_sky.png",        "parallax": 0.26, "note": "generated sky plate, drifts slowly" },
+    { "id": "mountains",  "src": "assets/gen/layers/layer_mountains.png",  "parallax": 0.48, "note": "generated peaks, alpha cut along the real ridge" },
+    { "id": "plain",      "src": "assets/gen/layers/layer_plain.png",      "parallax": 0.74, "note": "generated plain with dust haze, ramped top edge" },
+    { "id": "foreground", "src": "assets/gen/layers/layer_foreground.png", "parallax": 1.24, "note": "generated grass silhouette, ramped" }
+  ],
+  "characters": [
+    {
+      "character_id": "warrior_001",
+      "type": "png",
+      "src": "assets/gen/layers/warrior.png",
+      "head_src": "assets/gen/layers/warrior_head.png",
+      "head_fraction": 0.26,
+      "anchor": [1520, 990],
+      "height": 470,
+      "viewbox": [631, 900],
+      "feet_y_in_viewbox": 900,
+      "head_turn": { "start": 4.6, "end": 6.2, "from_deg": -6, "to_deg": 5 }
+    }
+  ],
+  "effects": {
+    "dust": { "count": 64, "near": 20, "speed_px_s": 36, "opacity": 0.40 },
+    "fade_in": { "start": 0.0, "end": 0.45 },
+    "fade_to_black": { "start": 8.6, "end": 10.0 }
+  },
+  "narration": {
+    "text": "على هذا التلِّ، وقف رجلٌ وحده، ينتظر فجر المعركة.",
+    "lang": "ar",
+    "start": 2.2,
+    "end": 7.68,
+    "caption": true,
+    "voice": "Microsoft Edge TTS ar-EG-ShakirNeural (free, no key)"
+  },
+  "audio": {
+    "music":    { "src": "audio/music.wav",    "volume": 0.30, "fade_in": 1.6, "fade_out": 2.4, "duck": 0.30 },
+    "ambience": { "src": "audio/wind.wav",     "volume": 0.32, "fade_in": 0.8, "fade_out": 1.6 },
+    "sfx": [ { "src": "audio/rumble.wav", "start": 4.6, "volume": 0.42, "fade_in": 0.5, "fade_out": 1.4 } ],
+    "narration": { "src": "audio/narration_v2.wav", "start": 2.2, "volume": 1.0 }
+  }
+}

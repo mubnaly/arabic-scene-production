@@ -1,0 +1,247 @@
+{
+  "episode_id": "episode_001",
+  "scene_id": "scene_001_hill_sunset",
+  "title": "Warrior on the rocky hill at sunset",
+  "duration": 10.0,
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "setting": "rocky_hill_overlook",
+  "time": "sunset",
+  "style": {
+    "visual_style": "original_historical_seinen",
+    "palette": [
+      "#1a182c",
+      "#763e4a",
+      "#e79154",
+      "#f7bd70",
+      "#2b2024",
+      "#f0a86a"
+    ],
+    "notes": "Backlit silhouette at the last light, earthy palette, hard cel edges, warm rim light from the right."
+  },
+  "world": {
+    "width": 2400,
+    "height": 1350,
+    "offset": [
+      -240,
+      -135
+    ]
+  },
+  "camera": {
+    "ease": "inOutCubic",
+    "handheld": 2.2,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "t": 10.0,
+        "scale": 1.45,
+        "x": -330,
+        "y": -262
+      }
+    ],
+    "anchor": [
+      1580,
+      940
+    ]
+  },
+  "layers": [
+    {
+      "id": "sky",
+      "src": "assets/sky.png",
+      "parallax": 0.24,
+      "note": "gradient sky, sun disc",
+      "plane": "far"
+    },
+    {
+      "id": "clouds_mid",
+      "src": "assets/clouds_mid.png",
+      "parallax": 0.36,
+      "note": "big cumulus masses",
+      "plane": "far"
+    },
+    {
+      "id": "mtn_far",
+      "src": "assets/mtn_far.png",
+      "parallax": 0.46,
+      "note": "hazy far range",
+      "plane": "mid"
+    },
+    {
+      "id": "haze",
+      "src": "assets/haze_band.png",
+      "parallax": 0.5,
+      "note": "warm haze separating ranges",
+      "plane": "mid"
+    },
+    {
+      "id": "mtn_mid",
+      "src": "assets/mtn_mid.png",
+      "parallax": 0.58,
+      "note": "mid range",
+      "plane": "mid"
+    },
+    {
+      "id": "plain_army",
+      "src": "assets/plain_army.png",
+      "parallax": 0.74,
+      "note": "plain and the distant army",
+      "plane": "near"
+    },
+    {
+      "id": "midground",
+      "src": "assets/midground.png",
+      "parallax": 0.9,
+      "note": "scrub and stones",
+      "plane": "near"
+    },
+    {
+      "id": "hill",
+      "src": "assets/hill.png",
+      "parallax": 1.0,
+      "note": "foreground rocky hill",
+      "plane": "fore"
+    },
+    {
+      "id": "fg_rocks",
+      "src": "assets/fg_rocks.png",
+      "parallax": 1.22,
+      "note": "extreme foreground rocks",
+      "plane": "fore"
+    }
+  ],
+  "characters": [
+    {
+      "character_id": "warrior_001",
+      "asset": "assets/warrior.svg",
+      "anchor": [
+        1580,
+        940
+      ],
+      "height": 330,
+      "viewbox": [
+        320,
+        470
+      ],
+      "feet_y_in_viewbox": 436,
+      "animations": [
+        "idle_breathe",
+        "cloak_wind",
+        "hair_wind",
+        "head_turn",
+        "look_at_army"
+      ],
+      "head_turn": {
+        "start": 4.9,
+        "end": 6.3,
+        "from_deg": -14,
+        "to_deg": 7,
+        "look_shift": 3.2
+      }
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "duration": 10.0,
+      "type": "wide_to_medium",
+      "camera": {
+        "movement": "slow_push_in",
+        "start_scale": 1.0,
+        "end_scale": 1.45
+      },
+      "character_action": {
+        "character_id": "warrior_001",
+        "animation": "idle_breathe",
+        "expression": "serious"
+      },
+      "environment": {
+        "wind": true,
+        "dust": true,
+        "lighting": "warm_sunset"
+      }
+    }
+  ],
+  "effects": {
+    "dust": {
+      "count": 54,
+      "near": 18,
+      "speed_px_s": 34,
+      "drift": 18,
+      "opacity": 0.42
+    },
+    "grain": 0.055,
+    "vignette": 0.55,
+    "fade_in": {
+      "start": 0.0,
+      "end": 0.45
+    },
+    "fade_to_black": {
+      "start": 8.65,
+      "end": 10.0
+    }
+  },
+  "narration": {
+    "text": "على هذا التلِّ، وقف رجلٌ وحده، ينتظر فجر المعركة.",
+    "lang": "ar",
+    "start": 1.8,
+    "caption": true,
+    "voice": "piper ar_JO-kareem-medium (CPU)",
+    "end": 8.16
+  },
+  "audio": {
+    "music": {
+      "src": "audio/music.wav",
+      "volume": 0.3,
+      "fade_in": 1.6,
+      "fade_out": 2.4,
+      "duck": 0.32
+    },
+    "ambience": {
+      "src": "audio/wind.wav",
+      "volume": 0.34,
+      "fade_in": 0.8,
+      "fade_out": 1.6
+    },
+    "sfx": [
+      {
+        "src": "audio/rumble.wav",
+        "start": 4.9,
+        "volume": 0.45,
+        "fade_in": 0.5,
+        "fade_out": 1.4,
+        "note": "distant army, as he turns"
+      }
+    ],
+    "narration": {
+      "src": "audio/narration.wav",
+      "start": 1.8,
+      "volume": 1.0
+    }
+  },
+  "planes": [
+    {
+      "id": "far",
+      "parallax": 0.28
+    },
+    {
+      "id": "mid",
+      "parallax": 0.52
+    },
+    {
+      "id": "near",
+      "parallax": 0.8
+    },
+    {
+      "id": "fore",
+      "parallax": 1.02
+    }
+  ]
+}

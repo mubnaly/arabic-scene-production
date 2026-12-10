@@ -1,0 +1,7 @@
+.gm-parts/
+*.mp4.tmp
+
+# renders and frames are artifacts, not source
+render/*.mp4
+screenshots/
+__pycache__/
