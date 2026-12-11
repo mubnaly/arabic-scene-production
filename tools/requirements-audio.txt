@@ -1,0 +1,23 @@
+# Pinned dependencies for the fixed sound layer (openverse + real-sfx + earshot).
+# Versions are the ones the chain was actually measured on (2026-12-11), CPU-only.
+# Install:  python3 -m pip install -r requirements-audio.txt
+# torch is the CPU wheel: the extra index below serves it (no CUDA, no GPU needed).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.2.6
+scipy==1.15.3
+soundfile==0.14.0
+soxr==1.2.0
+numba==0.68.1
+llvmlite==0.50.0
+librosa==0.11.0
+matplotlib==3.10.9
+pillow==12.3.0
+requests==2.34.2
+
+# earshot's listen extra: the models that hear (CLAP 776 MB + AST 346 MB, downloaded once)
+torch==2.14.1+cpu
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.7.0

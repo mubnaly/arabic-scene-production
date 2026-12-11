@@ -28,17 +28,16 @@ What it writes into --out (a folder, created):
   cues_used.json            the exact cue sheet real-sfx rendered (reproducible)
   cue_report.md             real-sfx's own per-cue table
 
-Environment (set these if the tools live elsewhere):
-  SFX_REAL_DIR   real-sfx skill folder      (default /tmp/sfxlab/skills/skills/real-sfx)
-  SFX_PY         python with numpy/soundfile (default /tmp/sfxlab/venv/bin/python)
-  EARSHOT_BIN    earshot executable         (default /tmp/sfxlab/venv/bin/earshot)
-  SFX_LIB        sound library folder       (default /downloads/sfxlab_lib)
+Environment (all four come from stack.env; the defaults are the setup script's layout):
+  SFX_STACK_HOME  install root   (default ~/.local/share/sfx-stack)
+  SFX_REAL_DIR    real-sfx skill folder      (default $SFX_STACK_HOME/src/skills/skills/real-sfx)
+  SFX_PY          python with numpy/soundfile (default $SFX_STACK_HOME/venv/bin/python)
+  EARSHOT_BIN     earshot executable         (default $SFX_STACK_HOME/venv/bin/earshot)
+  SFX_LIB         sound library folder       (default $SFX_STACK_HOME/library)
 
 Install once (no payment, no API key):
-  git clone https://github.com/Clipwing/skills && git clone https://github.com/Leonxlnx/earshot
-  python3 -m venv venv && venv/bin/pip install numpy scipy soundfile soxr "transformers>=4.40" librosa matplotlib
-  venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
-  venv/bin/pip install -e ./earshot[measure,images,listen]
+  bash tools/setup_audio_stack.sh
+  source ~/.local/share/sfx-stack/stack.env
 """
 
 import argparse
@@ -56,10 +55,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import openverse_cc0 as ov  # noqa: E402  (the helper next to this file)
 
-REAL = os.environ.get("SFX_REAL_DIR", "/tmp/sfxlab/skills/skills/real-sfx")
-PY = os.environ.get("SFX_PY", "/tmp/sfxlab/venv/bin/python")
-EARSHOT = os.environ.get("EARSHOT_BIN", "/tmp/sfxlab/venv/bin/earshot")
-LIB = os.environ.get("SFX_LIB", "/downloads/sfxlab_lib")
+STACK = os.environ.get("SFX_STACK_HOME", os.path.expanduser("~/.local/share/sfx-stack"))
+REAL = os.environ.get("SFX_REAL_DIR", os.path.join(STACK, "src/skills/skills/real-sfx"))
+PY = os.environ.get("SFX_PY", os.path.join(STACK, "venv/bin/python"))
+EARSHOT = os.environ.get("EARSHOT_BIN", os.path.join(STACK, "venv/bin/earshot"))
+LIB = os.environ.get("SFX_LIB", os.path.join(STACK, "library"))
+# real-sfx's mix.py defaults the ceiling to -1.0 dB; on a film with whooshes and hits the AAC
+# encoder pushes past it (measured: +0.4 dBTP on a 10 s whoosh-only test). -1.5 leaves the room.
+DEFAULT_CEILING_DB = os.environ.get("SFX_CEILING_DB", "-1.5")
+PERCUSSIVE_ROLES = {"whoosh", "hit", "thump", "drop", "riser", "wipe", "impact"}
 
 
 def die(msg):
@@ -69,7 +73,9 @@ def die(msg):
 def check_tools():
     for p, what in ((REAL, "real-sfx folder"), (PY, "python"), (EARSHOT, "earshot")):
         if not os.path.exists(p):
-            die(f"{what} not found at {p} (set SFX_REAL_DIR / SFX_PY / EARSHOT_BIN, see the header)")
+            die(f"{what} not found at {p}\n"
+                f"  run: bash tools/setup_audio_stack.sh   then: source {STACK}/stack.env\n"
+                f"  (or set SFX_REAL_DIR / SFX_PY / EARSHOT_BIN by hand)")
     if not os.path.isdir(LIB):
         os.makedirs(LIB, exist_ok=True)
 
@@ -126,17 +132,17 @@ def index_library():
 
 
 def fetch_from_openverse(sound, role, out_dir, min_dur=None, max_dur=None):
-    """CC0 only; the helper refuses anything else. Returns the files written."""
+    """CC0 only; the helper refuses anything else. Returns the paths written."""
     kind = "audio"
     items, total, dropped = ov.search(sound, kind, 12, 1, None, min_dur, max_dur)
     if not items:
-        return 0
+        return []
     # prefer recordings whose length suits the role
     if role in ("whoosh", "hit"):
         items.sort(key=lambda i: (i.get("duration") or 0))
     dest = os.path.join(LIB, re.sub(r"[^a-z0-9]+", "-", sound.lower()).strip("-") or "sound")
     written, _man = ov.get(items[:2], dest, None, quiet=True)
-    return written
+    return list(written or [])
 
 
 PITCH_CYCLE = (0, -1, 1, -2, 2)
@@ -155,17 +161,17 @@ def resolve(cues, log):
         hits = search_library(sound, role)
         if not hits:
             log(f"  '{sound}' not in the library -> openverse (cc0 only)")
-            written = fetch_from_openverse(sound, role, LIB,
-                                           c.get("min_dur"), c.get("max_dur"))
-            if written:
-                fetched += len(written)
+            got = fetch_from_openverse(sound, role, LIB,
+                                       c.get("min_dur"), c.get("max_dur"))
+            if got:
+                fetched += len(got)
                 index_library()
                 hits = search_library(sound, role)
                 if not hits:
-                    # the recording is downloaded but its file name does not contain the cue's
-                    # words ("dull thud" -> 01-Fruit-Impact-3.mp3), so search cannot find it again:
-                    # use the files we just wrote instead of declaring the sound missing
-                    hits = [{"path": p, "role": role} for p in written]
+                    # the recording's own title often has none of the cue's words (measured:
+                    # "wooden tap" downloads as "Phone Bump"), so the index cannot find it.
+                    # The files just fetched are the answer; use them directly.
+                    hits = [{"path": w, "role": role, "name": os.path.basename(w)} for w in got]
         if not hits:
             die(f"nothing found for '{sound}' (role {role}) in the library or on Openverse as CC0")
         n = used.get(sound, 0)
@@ -182,11 +188,18 @@ def resolve(cues, log):
 
 
 # ---------------------------------------------------------------- steps
-def mix(video, cues, out_dir, stem):
+def mix(video, cues, out_dir, stem, ceiling_db=None):
     sheet = os.path.join(out_dir, "cues_used.json")
     json.dump({"video": os.path.abspath(video), "keep_audio": "auto", "cues": cues}, open(sheet, "w"), indent=2)
     mp4 = os.path.join(out_dir, f"{stem}_sfx.mp4")
-    out = run([PY, os.path.join(REAL, "scripts", "mix.py"), sheet, "--out", mp4], "mix.py", cwd=REAL)
+    cmd = [PY, os.path.join(REAL, "scripts", "mix.py"), sheet, "--out", mp4]
+    ceiling = ceiling_db or DEFAULT_CEILING_DB
+    percussive = [c for c in cues if str(c.get("role", "")).lower() in PERCUSSIVE_ROLES]
+    if ceiling and percussive:
+        cmd += ["--ceiling-db", str(ceiling)]
+    out = run(cmd, "mix.py", cwd=REAL)
+    if percussive:
+        out += f"\nceiling: {ceiling} dBTP (set by sfx_chain for {len(percussive)} whoosh/hit cue(s))\n"
     return mp4, sheet, out
 
 
@@ -203,6 +216,8 @@ def main(argv=None):
     ap.add_argument("--name", help="output file stem (default: the video's stem)")
     ap.add_argument("--no-fetch", action="store_true", help="library only; never call Openverse")
     ap.add_argument("--skip-sheet", action="store_true", help="skip the sheet.png (earshot models needed)")
+    ap.add_argument("--ceiling-db", default=None,
+                    help=f"true-peak ceiling handed to mix.py for whoosh/hit mixes (default {DEFAULT_CEILING_DB})")
     ap.add_argument("--json", action="store_true", help="print the summary as JSON")
     a = ap.parse_args(argv)
 
@@ -235,7 +250,7 @@ def main(argv=None):
         resolved, fetched = resolve(cues, log)
 
     log("2/4 placing with real-sfx (mix.py)")
-    mp4, sheet_path, mix_out = mix(a.video, resolved, out_dir, stem)
+    mp4, sheet_path, mix_out = mix(a.video, resolved, out_dir, stem, a.ceiling_db)
     loud = next((ln for ln in mix_out.splitlines() if ln.startswith("loudness:")), "")
     log("  " + loud.strip())
 
