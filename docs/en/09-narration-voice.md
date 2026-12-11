@@ -114,6 +114,8 @@ Practical consequence: you can re-run the pitch or level stage a thousand times 
 
 ## 8. Loudness: the recipe that works
 
+**Relation to the film target:** the narrator is delivered as a stem at -16 LUFS; the film is assembled later at -14 integrated (YouTube normalisation), and music is counted in the final mix, not in the narrator stem.
+
 ffmpeg `loudnorm` is unusable on Piper output: linear mode refuses, the dynamic pass overshoots (-16.7 on wav, -16.5 on mp3). Piper output is also peaky: peaks near 0 dBFS at about -22 LUFS, so plain gain clips.
 
 The recipe inside `make_narration.py`:
