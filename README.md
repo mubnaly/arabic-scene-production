@@ -57,6 +57,7 @@
 | ٦ | سكيما المشهد | [docs/06-scene-schema.md](docs/06-scene-schema.md) | ملف JSON لكل مشهد + [JSON Schema](schema/scene.schema.json) + [محمل بايثون](tools/load_scene.py) |
 | ٧ | خط الإنتاج | [docs/07-pipeline.md](docs/07-pipeline.md) | المراحل الفعلية، بوابة الفحص، ولماذا هذا أفضل من توليد فيديو كامل |
 | ٨ | مثال كامل | [docs/08-example-scene-017.md](docs/08-example-scene-017.md) | مشهد ١٧ (ساحة التدريب) من السطر في السكريبت إلى JSON جاهز للتنفيذ |
+| ٩ | الأدوات وسلسلة الصوت | [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) | كل أداة معتمدة: إيه هي، أمر تثبيتها المجرَّب، امتى تستخدمها وامتى لا، والسبب في وجودها. وسلسلة الصوت التلاتة: مصدر CC0 ← على الفريم ← تحقق بالأرقام |
 
 ملفات مساعدة:
 
@@ -93,7 +94,9 @@ docs/
   ASSETS.md                    مواصفات الأصول الستة وبرومبتاتها
   MOTION.md                    الريج وخطة الحركة
   ACCOUNTS.md                  الحسابات والأدوات والتكلفة
+  TOOLCHAIN.md                 الأدوات المعتمدة وأوامر تثبيتها وسلسلة الصوت
   en/GLOSSARY.md
+tools/openverse_cc0.py        بحث صوت وصورة بترخيص CC0 في Openverse
 schema/scene.schema.json       JSON Schema (draft 2020-12)
 scenes/017-training-yard.json  مشهد ١٧ كاملًا
 scenes/001…046                 بقية المشاهد مربوطة بالسكيما
