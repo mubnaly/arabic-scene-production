@@ -33,13 +33,13 @@
 
 ```bash
 # بحث صوت CC0
-python3 tools/openverse_cc0.py audio "wooden door slam" --limit 5
+python3 tools/openverse_cc0.py search audio "wooden door slam" --limit 5 --json > work/results.json
 
-# بحث صورة CC0
-python3 tools/openverse_cc0.py image "desert night" --limit 5 --json
+# تنزيل الملف اللي عايزه (بيكتب manifest.json فيه sha256 والترخيص والمنشئ)
+python3 tools/openverse_cc0.py download --from work/results.json --pick 1 --out sfx/
 
-# تنزيل الملف بعد مراجعة صفحة المصدر
-curl -L -o sfx/door-slam.mp3 "<file_url من ناتج البحث>"
+# تحقق بعدين: كل ملف موجود، والـsha256 مطابق، والترخيص cc0
+python3 tools/openverse_cc0.py audit sfx/
 ```
 
 ### المرحلة ٢: الصوت على الفريم الصح
@@ -69,6 +69,10 @@ ffmpeg -hide_banner -nostats -i render_sfx.mp4 -af silencedetect=n=-50dB:d=0.3 -
 ffmpeg -hide_banner -nostats -i render_sfx.mp4 -af ebur128=peak=true -f null -
 ```
 
+**النتيجة المقيسة على مشهد ٣ ثواني (1080p، 24fps):** ست مؤثرات CC0، والتزامن ٤/٤ cues عندهم onset خلال ٤٠ مللي ثانية (الوسيط ١٨ms، الصدفة ٣٢٪)، و`p_real` 0.97 للمزيج النهائي و0.96 لتراك المؤثرات، والـloudness **−20.1 LUFS** بذروة حقيقية **−1.8 dBTP**. التفاصيل في جدول القسم ٦.
+
+**ملاحظة على الـ−14 LUFS:** مشهد ٣ ثواني مش بيوصلها. الماستر محكوم بالـtrue peak والـcrest عالي، وكل ما ترفع البيد الصوت بيطلع أهدى. الهدف ده محتاج مشهد أطول أو بيد صوتي ثابت، ومتعتبرش الفرق ده فشل في المكس.
+
 ---
 
 ## ٢. openverse
@@ -80,9 +84,18 @@ ffmpeg -hide_banner -nostats -i render_sfx.mp4 -af ebur128=peak=true -f null -
 **الأمر:**
 
 ```bash
-python3 tools/openverse_cc0.py audio "wind" --limit 3
-python3 tools/openverse_cc0.py image "desert" --limit 3 --json
+# بحث (بيفلتر CC0 على السيرفر وعلى العميل)
+python3 tools/openverse_cc0.py search audio "wind" --limit 3
+python3 tools/openverse_cc0.py search image "desert" --limit 3 --json > results.json
+
+# تحميل نتيجة واحدة وكتابة سجل الترخيص جانبها
+python3 tools/openverse_cc0.py download --from results.json --pick 1 --out sfx/
+
+# إعادة التحقق وكتابة credits.csv
+python3 tools/openverse_cc0.py audit sfx/
 ```
+
+`download` بيكتب `manifest.json` فيه لكل ملف: `sha256` و`license` و`creator` و`provider` و`source_url`. و`audit` بيعيد حساب الـsha256 ويتأكد إن الترخيص لسه cc0، ويكتب `credits.csv` اللي بيتحط في credits أي فيديو بيستخدم الأصوات دي. (متحقق: ملف سليم رجع `ok`، وملف اتغير بايت واحد رجع `sha256 مختلف` وخرج بكود ١)
 
 **تفاصيل لازم تعرفها قبل ما تستخدمها:**
 
@@ -93,7 +106,7 @@ python3 tools/openverse_cc0.py image "desert" --limit 3 --json
 | الترخيص مش متحقق | openverse نفسه بيقول: «Openverse does not verify licensing information for individual works». يعني الفلتر على الـAPI مش ضمان. **راجع صفحة المصدر لكل ملف قبل الاستخدام.** (من مرجع: <https://openverse.org/about>) |
 | الـrate limit مجهول على المجهول | الهيدرز الفعلية بترجّع `100/min` burst و`1000/day` sustained للاستخدام بدون تسجيل. (مقيس من الهيدرز، ١١ ديسمبر ٢٠٢٦) |
 | العدد المعلن مقصوص | `result_count` رجع `240` لكل استعلام عريض اتجرب، و`0` لاستعلام ملهوش نتايج. يعني ٢٤٠ سقف معلن مش عدد حقيقي. (مقيس) |
-| الصوت معاينة مش أصل | كل ملفات Freesound بتيجي من `cdn.freesound.org/previews/...mp3`، مش الـWAV الأصلي. مناسب لمؤثر خفيف تحت الصورة، مش مناسب لصوت بطل في المقدمة. (مقيس) |
+| الصوت معاينة مش أصل | كل ملفات Freesound بتيجي من `cdn.freesound.org/previews/...mp3`، مش الـWAV الأصلي. مناسب لمؤثر خفيف تحت الصورة، مش مناسب لصوت بطل في المقدمة. (مقيس) والأصل الـWAV بيتطلب مفتاح API من Freesound، يعني الماستر يتجاب من `source_url` بإيدك. |
 
 **امتى تستخدمها:** أول ما تحتاج تسجيل حقيقي مش عندك في المكتبة: خطوات، أبواب، رياح، معدن، حشد.
 
@@ -128,7 +141,8 @@ python3 scripts/setup.py check
 |-------|-----------|--------|
 | `find_moments.py video --out <فولدر> [--fine] [--max] [--fps] [--scene] [--roi] [--from] [--to]` | يلاقي لحظات الحركة والقطع | **`--out` اسم فولدر**، بيتعمل جواه `moments.json` و`frames/`. تمريره كاسم ملف بيكسر الخطوة اللي بعده. (مقيس) |
 | `suggest_cues.py moments.json --out cues.json [--ui uisfx] [--density] [--min-gap] [--beats]` | يحوّل اللحظات لكيوهات بأصوات من المكتبة | |
-| `mix.py cues.json --out out.mp4 [--target-lufs] [--stems] [--duck] [--voice-safe] [--plan]` | يمكس المؤثرات مع الأصل | `--plan` يوري الخطة قبل التنفيذ |
+| `build_index.py` | يرتب المكتبة بـroles: whoosh / hit / foley / ambience | بعد إضافة أي أصوات جديدة، قبل المكس |
+| `mix.py cues.json --out out.mp4 [--target-lufs] [--stems] [--duck] [--voice-safe] [--plan]` | محرك التركيب: يحط المؤثر على الفريم بـanchor (peak/arrive/start)، مستوى لكل role، يصلّح mono anti-phase، بيعمل loudnorm، وبيرجّع MP4 + SFX stem لوحده + resolved JSON | `--plan` يوري الخطة قبل التنفيذ |
 
 **اللي اتقاس:** فيديو صناعي (testsrc وtestsrc2) رجّع **صفر لحظات**. الأداة عايزة تصوير حقيقي فيه حركة، مش نمط متحرك. (مقيس)
 
@@ -174,20 +188,24 @@ earshot realness: error: earshot realness needs torch, transformers, librosa ...
 | الأمر | بيعمل إيه | محتاج listen؟ |
 |-------|-----------|----------------|
 | `earshot make "<وصف>" -o out.wav` | يولّد صوت من الكتالوج بالكود | لأ |
-| `earshot measure file` | قياسات موضوعية: لاودنس، ذروة، مغلف، طيف | لأ (librosa) |
-| `earshot describe file` | يوصف الصوت بكلمات ووسوم | آه |
-| `earshot realness file` | حقيقي/منتج مقابل متولّد بالكود | آه |
-| `earshot timeline file` | أحداث، أقسام، لاودنس، beats، تزامن | آه |
+| `earshot realness file` | رقم `p_real`: حقيقي/منتج مقابل متولّد بالكود | آه |
+| `earshot timeline file --cues` | أحداث + فروق التزامن + لاودنس | آه |
+| `earshot measure file` | LUFS وtrue peak وnoise floor والنطاقات | لأ (librosa) |
+| `earshot describe file` | وسوم بكلمات مع z-score لكل وسم | آه |
 | `earshot sheet file` | صورة PNG معلَّمة: فريمات + سبكتروجرام + أحداث + تزامن | آه |
 | `earshot match / rank / find / compare / ab` | مطابقة وصف، ترتيب ملفات، أحسن لحظة في تسجيل طويل، مقارنة | آه |
 | `earshot mcp` | MCP server (stdio) للـagents | حسب الأمر |
 | `earshot doctor` | فحص التثبيت والموديلات وإعدادات الـCPU | لأ |
 
+**الموديلات:** أول أمر سماع بينزّل موديلين من HuggingFace مرة واحدة: CLAP حوالي **776 ميجا** وAST حوالي **346 ميجا**. (`earshot doctor --fetch` بينزّلهم قبل الشغل، وبيرفض التنزيل لو فيه فلاج أوفلاين.)
+
 **اللي اتقاس:** `earshot make "a heavy wooden door slam" -o door.wav` رجّع `boom/door (0.29 s, peak at 0.12 s, -17 LUFS, clean)` وقال صريح إن كلمة "heavy" مش متبوعة لأن الصوت مش بيتحكم في قسوته. (مقيس)
+
+**حد مهم: `realness` إدراكي مش إثبات مصدر.** في التشغيل الكامل، ملف `friction-sand` وهو تسجيل CC0 حقيقي من Freesound اتقرأ `p_real=0.04` واتوصف «likely code-synthesized»، لأن الأداة بتسمعه زي filtered noise. يعني الرقم ده بيوصف شكل الصوت مش أصله. **شغّله على كل ملف مصدر لوحده قبل ما تدخله المكتبة، ومتاخدش رقم المزيج كإثبات إن المزيج كله تسجيلات.** (مقيس)
 
 **امتى تستخدمها:** كبوابة تحقق قبل التسليم: هل الصوت ده تسجيل حقيقي ولا متولّد، هل واقع على الفريم، اللاودنس والذروة فين. وكذلك لما تحتاج صوت مش موجود في أي مكتبة، فتولّده وتعلّم في التقرير إنه متولّد.
 
-**امتى متستخدمهاش:** مش بديل عن التسجيل الحقيقي لما التسجيل موجود. ولو الـ`make` هو المصدر الأساسي للصوت في مشهد واقعي، ده يخالف روح السلسلة (مصدر حقيقي الأول). وعلى جهاز صغير، `listen` بينزّل torch وقد يكون تقيل، فشغّل `earshot doctor` الأول.
+**امتى متستخدمهاش:** مش بديل عن التسجيل الحقيقي لما التسجيل موجود. ولو الـ`make` هو المصدر الأساسي للصوت في مشهد واقعي، ده يخالف روح السلسلة (مصدر حقيقي الأول). ومتاخدش `p_real` كحكم على المصدر: تسجيل حقيقي ممكن يتقرأ متولّد لو شكله زي noise. وعلى جهاز صغير، `listen` بينزّل torch وموديلات بحجم حوالي ١٫١ جيجا، فشغّل `earshot doctor` الأول.
 
 ---
 
@@ -284,6 +302,14 @@ npx -y hyperframes@0.10.33 reverse start in.mp4 --dir proj
 | earshot | `earshot make "a heavy wooden door slam"` | `boom/door (0.29 s, -17 LUFS, clean)` |
 | earshot | `earshot measure` بدون extras | بيرفض ويقول محتاج `librosa>=0.10` |
 | earshot | `earshot realness` بدون extras | بيرفض ويقول محتاج torch وtransformers وlibrosa |
+| openverse + real-sfx | سلسلة كاملة على مشهد ٣ ثواني (1080p/24fps) | ٦ مؤثرات CC0، كلها recordings حقيقية، والـMP4 الناتج مطابق للأصل بايت ببايت (stream copy، نفس md5)، الصوت بس اللي اتضاف |
+| real-sfx | `mix.py` على ٤ كيوهات | التزامن: ٤/٤ onset خلال ٤٠ms (الوسيط ١٨ms، الصدفة ٣٢٪). الفروق: +17 / +31 / +4 / −19ms |
+| earshot | `realness` على الـMP4 النهائي وعلى SFX stem | p_real 0.97 للمزيج، 0.96 للتراك |
+| earshot | `measure` | −20.1 LUFS، true peak −1.8 dBTP |
+| earshot | `describe` على المزيج | fast whoosh (z+3.4)، cloth whipping (z+3.1)، stick swung fast (z+3.0) |
+| earshot | أول أمر سماع | نزّل CLAP 776MB وAST 346MB مرة واحدة |
+| earshot | `realness` على ملف `friction-sand` (CC0 حقيقي) | p_real=0.04 «likely code-synthesized»: الأداة بتغلط في المصدر |
+| openverse | helper: `search` ثم `download` ثم `audit` | manifest فيه sha256 وlicense وcreator وsource_url، و`audit` رجع `ok`، وبعد تغيير بايت واحد رجع `sha256 مختلف` وخرج بكود ١ |
 | HyperFrames | `npx hyperframes@0.10.33 --version` | 0.10.33 |
 | HyperFrames | `init ... --example blank` + `npm run check` | المشروع اتعمل، والفحص `0 errors` |
 | HyperFrames | `npm run render` | ١٠ ثواني في 16.5 ثانية، بتحذير مسار screenshot capture |
@@ -299,6 +325,6 @@ npx -y hyperframes@0.10.33 reverse start in.mp4 --dir proj
 
 مكتوب هنا صريح، عشان اللي بعدي ما يبنيش على حاجة مش متأكد منها.
 
-1. **سلسلة الصوت كاملة على مشهد حقيقي:** أوامر المراحل التلاتة اتأكدت واحدة واحدة، لكن التشغيل الكامل (openverse ← real-sfx ← earshot) على مشهد فيه حركة حقيقية لسه بيتنفذ. لما يخلص، أرقامه تتحط في الجدول فوق.
-2. **`earshot[listen]` على جهاز صغير:** الإضافة بتنزّل torch والموديلات (حوالي ١٫١ جيجا أول مرة)، ومش متأكد إنها تشتغل على جهاز بذاكرة قليلة. شغّل `earshot doctor` الأول، و`earshot doctor --fetch` لو عايز تنزّل الموديلات قبل الشغل.
-3. **`npx skills add` غير تفاعلي:** الأمر اشتغل بـ`--agent '*' -y` في فولدر فاضي. من غير الفلاجين دول بيطلب TTY.
+1. **`earshot[listen]` على جهاز صغير:** الإضافة بتنزّل torch والموديلات (حوالي ١٫١ جيجا أول مرة)، والتحليل اشتغل عندنا على CPU واحد، بس مش مقيس على جهاز بذاكرة أقل من ٢ جيجا. شغّل `earshot doctor` الأول، و`earshot doctor --fetch` لو عايز تنزّل الموديلات قبل الشغل.
+2. **`npx skills add` غير تفاعلي:** الأمر اشتغل بـ`--agent '*' -y` في فولدر فاضي. من غير الفلاجين دول بيطلب TTY.
+3. **الأصل الـWAV من Freesound:** مش متحقق عندنا (بيتطلب مفتاح API). كل اللي اتحمّل واتقاس هو معاينات mp3 عالية الجودة.
