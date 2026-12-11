@@ -31,9 +31,11 @@ import subprocess
 import sys
 import time
 
-REAL = os.environ.get("SFX_REAL_DIR", "/tmp/sfxlab/skills/skills/real-sfx")
-PY = os.environ.get("SFX_PY", "/tmp/sfxlab/venv/bin/python")
-EARSHOT = os.environ.get("EARSHOT_BIN", "/tmp/sfxlab/venv/bin/earshot")
+STACK = os.environ.get("SFX_STACK_HOME", os.path.expanduser("~/.local/share/sfx-stack"))
+REAL = os.environ.get("SFX_REAL_DIR", os.path.join(STACK, "src/skills/skills/real-sfx"))
+PY = os.environ.get("SFX_PY", os.path.join(STACK, "venv/bin/python"))
+EARSHOT = os.environ.get("EARSHOT_BIN", os.path.join(STACK, "venv/bin/earshot"))
+CEILING_DB = os.environ.get("SFX_CEILING_DB", "-1.5")
 
 
 def die(msg):
@@ -65,9 +67,12 @@ def lufs_of(path):
     return float(m.group(1)), (float(tp.group(1)) if tp else None)
 
 
-def render(video, sheet, out_dir, stem):
+def render(video, sheet, out_dir, stem, ceiling_db=None):
     mp4 = os.path.join(out_dir, f"{stem}_sfx.mp4")
-    out = run([PY, os.path.join(REAL, "scripts", "mix.py"), sheet, "--out", mp4], "mix.py", cwd=REAL)
+    cmd = [PY, os.path.join(REAL, "scripts", "mix.py"), sheet, "--out", mp4]
+    if ceiling_db or CEILING_DB:
+        cmd += ["--ceiling-db", str(ceiling_db or CEILING_DB)]
+    out = run(cmd, "mix.py", cwd=REAL)
     return mp4, out
 
 
@@ -86,11 +91,13 @@ def main(argv=None):
     ap.add_argument("--bed-query", help="words of the recording to use for the bed (real-sfx bed.py --query)")
     ap.add_argument("--tone-any", action="store_true", help="let real-sfx take a brighter bed (bed.py --tone any)")
     ap.add_argument("--force", action="store_true", help="keep the loudest bed tried even if it misses the target")
+    ap.add_argument("--ceiling-db", default=None, help=f"true-peak ceiling for mix.py (default {CEILING_DB})")
     a = ap.parse_args(argv)
 
     for p, what in ((REAL, "real-sfx folder"), (PY, "python"), (EARSHOT, "earshot")):
         if not os.path.exists(p):
-            die(f"{what} not found at {p} (set SFX_REAL_DIR / SFX_PY / EARSHOT_BIN)")
+            die(f"{what} not found at {p}\n"
+                f"  run: bash tools/setup_audio_stack.sh   then: source {STACK}/stack.env")
     out_dir = os.path.abspath(a.out)
     os.makedirs(out_dir, exist_ok=True)
     stem = a.name or os.path.splitext(os.path.basename(a.video))[0]
@@ -111,7 +118,7 @@ def main(argv=None):
     # 1. what the film does with no bed at all
     no_bed = os.path.join(out_dir, "cues_nobed.json")
     shutil.copyfile(a.cues, no_bed)
-    mp4, out = render(a.video, no_bed, out_dir, stem)
+    mp4, out = render(a.video, no_bed, out_dir, stem, a.ceiling_db)
     l0, tp0 = lufs_of(mp4)
     tries = [{"bed_dbfs": None, "lufs": l0, "true_peak": tp0}]
     print(f"  no bed: {l0:.1f} LUFS (true peak {tp0})", flush=True)
@@ -134,7 +141,7 @@ def main(argv=None):
         except SystemExit as e:
             print(f"  bed.py refused: {e}", flush=True)
             break
-        mp4, out = render(a.video, sheet_path, out_dir, stem)
+        mp4, out = render(a.video, sheet_path, out_dir, stem, a.ceiling_db)
         lufs, tp = lufs_of(mp4)
         tries.append({"bed_dbfs": level, "lufs": lufs, "true_peak": tp})
         print(f"  bed {level:>6.1f} dBFS -> {lufs:.1f} LUFS (true peak {tp})", flush=True)
@@ -157,7 +164,7 @@ def main(argv=None):
     hit = best and abs(best["lufs"] - a.target) <= a.tol
     # 3. leave the best result in place, or the honest one
     if not hit and not a.force:
-        mp4, out = render(a.video, no_bed, out_dir, stem)
+        mp4, out = render(a.video, no_bed, out_dir, stem, a.ceiling_db)
         lufs, tp = lufs_of(mp4)
         if best:
             verdict = (f"not reached: no bed level up to {a.max_bed_dbfs:g} dBFS got this film to "

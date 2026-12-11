@@ -1,0 +1,4 @@
+evidence/
+*.mp4
+*.patch
+__pycache__/
