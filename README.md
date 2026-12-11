@@ -98,7 +98,9 @@ docs/
   ACCOUNTS.md                  الحسابات والأدوات والتكلفة
   TOOLCHAIN.md                 الأدوات المعتمدة وأوامر تثبيتها وسلسلة الصوت
   en/GLOSSARY.md
-tools/openverse_cc0.py        بحث صوت وصورة بترخيص CC0 في Openverse
+tools/openverse_cc0.py        بحث صوت وصورة بترخيص CC0 + manifest وcredits
+tools/sfx_chain.py            الأمر الواحد: cues ← مصدر CC0 ← real-sfx ← earshot
+tools/bed.py                  دفع اللاودنس بـbed ثابت، أو رفض صريح
 schema/scene.schema.json       JSON Schema (draft 2020-12)
 scenes/017-training-yard.json  مشهد ١٧ كاملًا
 scenes/001…046                 بقية المشاهد مربوطة بالسكيما
