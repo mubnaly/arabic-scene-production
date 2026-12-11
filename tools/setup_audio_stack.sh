@@ -155,7 +155,8 @@ say "done"
 cat <<EOF
 Source it:        source "$PREFIX/stack.env"
 Check it:         "\$EARSHOT_BIN" doctor
-First sound:      python3 tools/openverse_cc0.py get --q "wooden staff tap" --out "\$SFX_LIB/wood" --as staff
+First sound:      python3 tools/openverse_cc0.py search audio "wooden tap" --limit 5 --json > results.json
+                  python3 tools/openverse_cc0.py download --from results.json --pick 1 --out "\$SFX_LIB/wood"
 Run the chain:    python3 tools/sfx_chain.py --video film.mp4 --cues cues.json --out out/film
 Loudness pass:    python3 tools/bed.py --video film.mp4 --cues out/film/cues_used.json --out out/film_bed
 EOF

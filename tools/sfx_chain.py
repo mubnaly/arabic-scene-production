@@ -132,17 +132,17 @@ def index_library():
 
 
 def fetch_from_openverse(sound, role, out_dir, min_dur=None, max_dur=None):
-    """CC0 only; the helper refuses anything else. Returns the number of files written."""
+    """CC0 only; the helper refuses anything else. Returns the paths written."""
     kind = "audio"
     items, total, dropped = ov.search(sound, kind, 12, 1, None, min_dur, max_dur)
     if not items:
-        return 0
+        return []
     # prefer recordings whose length suits the role
     if role in ("whoosh", "hit"):
         items.sort(key=lambda i: (i.get("duration") or 0))
     dest = os.path.join(LIB, re.sub(r"[^a-z0-9]+", "-", sound.lower()).strip("-") or "sound")
     written, _man = ov.get(items[:2], dest, None, quiet=True)
-    return len(written)
+    return list(written or [])
 
 
 PITCH_CYCLE = (0, -1, 1, -2, 2)
@@ -161,12 +161,17 @@ def resolve(cues, log):
         hits = search_library(sound, role)
         if not hits:
             log(f"  '{sound}' not in the library -> openverse (cc0 only)")
-            n = fetch_from_openverse(sound, role, LIB,
-                                     c.get("min_dur"), c.get("max_dur"))
-            if n:
-                fetched += n
+            got = fetch_from_openverse(sound, role, LIB,
+                                       c.get("min_dur"), c.get("max_dur"))
+            if got:
+                fetched += len(got)
                 index_library()
                 hits = search_library(sound, role)
+                if not hits:
+                    # the recording's own title often has none of the cue's words (measured:
+                    # "wooden tap" downloads as "Phone Bump"), so the index cannot find it.
+                    # The files just fetched are the answer; use them directly.
+                    hits = [{"path": w, "role": role, "name": os.path.basename(w)} for w in got]
         if not hits:
             die(f"nothing found for '{sound}' (role {role}) in the library or on Openverse as CC0")
         n = used.get(sound, 0)
